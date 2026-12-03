@@ -98,9 +98,9 @@ export const FAMILIAS: {
       ast: 'Trabayar n’ADAR',
     },
     sub: {
-      es: 'Prácticas y puestos en producción, comunicación y documentación.',
-      en: 'Internships and roles in production, communication and documentation.',
-      ast: 'Práutiques y puestos en producción, comunicación y documentación.',
+      es: 'Buscamos cuatro perfiles para contratar por proyecto. Sobre todo gente que venga de la música clásica.',
+      en: 'We are looking for four profiles to hire on a project basis. Above all, people with a classical music background.',
+      ast: 'Buscamos cuatro perfiles pa contratar por proyeutu. Sobre too xente que venga de la música clásica.',
     },
   },
 ];
@@ -185,14 +185,14 @@ export const PUBLICOS: {
     familias: ['equipo'],
     titulo: { es: 'Trabajar en ADAR', en: 'Working at ADAR', ast: 'Trabayar n’ADAR' },
     quien: {
-      es: 'Estudiantes y profesionales de producción, comunicación y documentación.',
-      en: 'Students and professionals in production, communication and documentation.',
-      ast: 'Estudiantes y profesionales de producción, comunicación y documentación.',
+      es: 'Sonido, vídeo, producción, booking, desarrollo y comunicación.',
+      en: 'Sound, video, production, booking, development and communication.',
+      ast: 'Soníu, vídeu, producción, booking, desarrollu y comunicación.',
     },
     lede: {
-      es: 'Prácticas y puestos para sacar adelante el festival.',
-      en: 'Internships and roles to make the festival happen.',
-      ast: 'Práutiques y puestos pa sacar alantre’l festival.',
+      es: 'Buscamos cuatro perfiles para contratar por proyecto. La bolsa está abierta todo el año.',
+      en: 'We are looking for four profiles to hire on a project basis. The pool is open all year round.',
+      ast: 'Buscamos cuatro perfiles pa contratar por proyeutu. La bolsa ta abierta tol añu.',
     },
   },
 ];
@@ -447,38 +447,159 @@ export const CONVOCATORIAS: Convocatoria[] = [
     cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
   },
   {
-    id: 'equipo-practicas',
+    id: 'equipo-sonido',
     familia: 'equipo',
-    estado: 'proxima',
+    // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
+    // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
+    // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
+    // retribución y la duración, y sale sola en la portada con cuenta atrás.
+    estado: 'permanente',
     titulo: {
-      es: 'Prácticas y puestos en el equipo',
-      en: 'Internships and roles in the team',
-      ast: 'Práutiques y puestos nel equipu',
+      es: 'Sonido y grabación',
+      en: 'Sound and recording',
+      ast: 'Soníu y grabación',
     },
     paraQuien: {
-      es: 'Estudiantes y profesionales de producción, comunicación y documentación.',
-      en: 'Students and professionals in production, communication and documentation.',
-      ast: 'Estudiantes y profesionales de producción, comunicación y documentación.',
+      es: 'Técnicos de sonido y de grabación especializados en música clásica.',
+      en: 'Sound and recording engineers specialised in classical music.',
+      ast: 'Téunicos de soníu y de grabación especializaos en música clásica.',
     },
     que: {
-      es: 'A lo largo del año abrimos plazas de prácticas y buscamos gente para producir el festival, llevar la comunicación y documentar lo que pasa. Cuando haya una plaza aparece aquí.',
-      en: 'Over the year we open internship places and look for people to produce the festival, run its communication and document what happens. When there is a role it appears here.',
-      ast: 'A lo llargo del añu abrimos places de práutiques y buscamos xente pa producir el festival, llevar la comunicación y documentar lo que pasa. Cuando haya una plaza apaez equí.',
+      es: 'Refuerzo discreto y grabación multipista en hórreos, iglesias y palacios, espacios con acústica propia que no se tratan como una sala. Y la mezcla posterior. Es el perfil más específico: hay mucho técnico de directo y poco que sepa grabar un cuarteto de cuerda en una iglesia.',
+      en: 'Discreet reinforcement and multitrack recording in hórreos, churches and palaces — spaces with an acoustic of their own that are not treated like a venue — and the mix afterwards. It is the most specific profile: there are plenty of live engineers and few who know how to record a string quartet in a church.',
+      ast: 'Refuerzu discretu y grabación multipista n’hórreos, ilesies y palacios, espacios con acústica propia que nun se traten como una sala. Y la mezcla darréu. Ye’l perfil más específicu: hai munchu téunicu de direutu y pocu que sepa grabar un cuartetu de cuerda nuna ilesia.',
     },
     cuando: {
-      es: 'Sin plazas abiertas ahora mismo. Se puede mandar candidatura espontánea.',
-      en: 'No places open at the moment. Spontaneous applications are welcome.',
-      ast: 'Ensin places abiertes agora mesmo. Puede unviase candidatura espontánea.',
+      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
+      en: 'Open all year round. Contracts are temporary and project-based.',
+      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
     },
     href: {
-      es: '/es/participa/equipo/#trabajar',
-      en: '/en/participa/equipo/#trabajar',
-      ast: '/ast/participa/equipo/#trabajar',
+      es: '/es/participa/equipo/#candidatura',
+      en: '/en/participa/equipo/#candidatura',
+      ast: '/ast/participa/equipo/#candidatura',
     },
     cta: {
-      es: 'Mandar candidatura',
-      en: 'Send an application',
-      ast: 'Unviar candidatura',
+      es: 'Cómo mandar la candidatura',
+      en: 'How to apply',
+      ast: 'Cómo unviar la candidatura',
+    },
+  },
+  {
+    id: 'equipo-video',
+    familia: 'equipo',
+    // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
+    // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
+    // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
+    // retribución y la duración, y sale sola en la portada con cuenta atrás.
+    estado: 'permanente',
+    titulo: {
+      es: 'Vídeo e imagen',
+      en: 'Video and image',
+      ast: 'Vídeu ya imaxe',
+    },
+    paraQuien: {
+      es: 'Cámaras, editores y fotógrafos con oído para la música.',
+      en: 'Camera operators, editors and photographers with an ear for music.',
+      ast: 'Cámares, editores y fotógrafos con oyíu pa la música.',
+    },
+    que: {
+      es: 'Documentar conciertos, residencias y el territorio. Saber dónde ponerse sin molestar mientras suena la música, y que un movimiento de cámara vaya con la frase musical y no contra ella. De ahí sale el archivo audiovisual del festival.',
+      en: 'Documenting concerts, residencies and the territory. Knowing where to stand without getting in the way while the music is playing, and moving the camera with the musical phrase rather than against it. This is where the festival’s audiovisual archive comes from.',
+      ast: 'Documentar conciertos, residencies y el territoriu. Saber ónde ponese ensin molestar mientres suena la música, y qu’un movimientu de cámara vaya cola frase musical y non escontra ella. D’ehí sal l’archivu audiovisual del festival.',
+    },
+    cuando: {
+      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
+      en: 'Open all year round. Contracts are temporary and project-based.',
+      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+    },
+    href: {
+      es: '/es/participa/equipo/#candidatura',
+      en: '/en/participa/equipo/#candidatura',
+      ast: '/ast/participa/equipo/#candidatura',
+    },
+    cta: {
+      es: 'Cómo mandar la candidatura',
+      en: 'How to apply',
+      ast: 'Cómo unviar la candidatura',
+    },
+  },
+  {
+    id: 'equipo-produccion',
+    familia: 'equipo',
+    // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
+    // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
+    // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
+    // retribución y la duración, y sale sola en la portada con cuenta atrás.
+    estado: 'permanente',
+    titulo: {
+      es: 'Producción',
+      en: 'Production',
+      ast: 'Producción',
+    },
+    paraQuien: {
+      es: 'Asistentes de producción que vengan de la música clásica.',
+      en: 'Production assistants with a classical music background.',
+      ast: 'Asistentes de producción que vengan de la música clásica.',
+    },
+    que: {
+      es: 'Logística de artistas y sedes, montaje, necesidades técnicas y acompañamiento de las residencias en Leiguarda. Saber leer un rider y entender qué necesita un pianista o un ensemble ahorra la mitad de los problemas del día del concierto.',
+      en: 'Logistics for artists and venues, get-in, technical needs and supporting the residencies in Leiguarda. Being able to read a rider and understand what a pianist or an ensemble needs saves half the problems on the day of the concert.',
+      ast: 'Loxística d’artistes y sedes, montaxe, necesidaes téuniques y acompañamientu de les residencies en Lleiguarda. Saber lleer un rider y entender qué necesita un pianista o un ensemble aforra la metá de los problemes del día del conciertu.',
+    },
+    cuando: {
+      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
+      en: 'Open all year round. Contracts are temporary and project-based.',
+      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+    },
+    href: {
+      es: '/es/participa/equipo/#candidatura',
+      en: '/en/participa/equipo/#candidatura',
+      ast: '/ast/participa/equipo/#candidatura',
+    },
+    cta: {
+      es: 'Cómo mandar la candidatura',
+      en: 'How to apply',
+      ast: 'Cómo unviar la candidatura',
+    },
+  },
+  {
+    id: 'equipo-desarrollo',
+    familia: 'equipo',
+    // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
+    // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
+    // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
+    // retribución y la duración, y sale sola en la portada con cuenta atrás.
+    estado: 'permanente',
+    titulo: {
+      es: 'Desarrollo, booking y comunicación',
+      en: 'Development, booking and communication',
+      ast: 'Desarrollu, booking y comunicación',
+    },
+    paraQuien: {
+      es: 'Booking, captación de patrocinadores, ayudas, comunicación y marketing.',
+      en: 'Booking, sponsorship, grants, communication and marketing.',
+      ast: 'Booking, captación de patrocinadores, ayudes, comunicación y marketing.',
+    },
+    que: {
+      es: 'Contratación artística e intercambios con otros festivales, búsqueda de patrocinadores y de ayudas, y comunicación del festival durante todo el año. Es el perfil de crecimiento: el que tiene que hacer que ADAR dé el siguiente paso.',
+      en: 'Artistic booking and exchanges with other festivals, finding sponsors and grants, and the festival’s communication throughout the year. This is the growth profile: the one meant to take ADAR to its next step.',
+      ast: 'Contratación artística ya intercambios con otros festivales, gueta de patrocinadores y d’ayudes, y comunicación del festival a lo llargo de tol añu. Ye’l perfil de crecimientu: el que tien de facer qu’ADAR dea’l pasu siguiente.',
+    },
+    cuando: {
+      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
+      en: 'Open all year round. Contracts are temporary and project-based.',
+      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+    },
+    href: {
+      es: '/es/participa/equipo/#candidatura',
+      en: '/en/participa/equipo/#candidatura',
+      ast: '/ast/participa/equipo/#candidatura',
+    },
+    cta: {
+      es: 'Cómo mandar la candidatura',
+      en: 'How to apply',
+      ast: 'Cómo unviar la candidatura',
     },
   },
 

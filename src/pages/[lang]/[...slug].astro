@@ -174,7 +174,9 @@ const bodyClasses = [
         ) : isResidencias ? (
           <div class="cv-conrail">
             <div class="cv-conrail-main"><Content /></div>
-            <ConvocatoriasRail lang={lang} />
+            {/* Quien lee sobre residencias no necesita ahí la bolsa de
+                trabajo del equipo: son cuatro tarjetas que no van con él. */}
+            <ConvocatoriasRail lang={lang} excluir={['equipo']} />
           </div>
         ) : (
           <Content />

@@ -12,12 +12,15 @@ interface Props {
   lang: Lang;
   /** Si se indica, el carril solo muestra esa familia. */
   familia?: Familia;
+  /** Familias que no pintan aquí aunque estén abiertas. */
+  excluir?: Familia[];
 }
 
-const { lang, familia } = Astro.props;
+const { lang, familia, excluir = [] } = Astro.props;
 
 let items = porEstado('abierta', 'permanente', 'proxima');
 if (familia) items = items.filter((c) => c.familia === familia);
+if (excluir.length) items = items.filter((c) => !excluir.includes(c.familia));
 
 const COPY = {
   es: { h: 'Convocatorias abiertas', todas: 'Ver todas las formas de participar', vacio: 'Ahora mismo no hay ninguna convocatoria abierta.' },

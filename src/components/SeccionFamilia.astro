@@ -48,12 +48,18 @@ const items = deFamilia(familia, 'abierta', 'permanente', 'proxima');
     )}
 
     {familia === 'equipo' && (
-      <div class="pt-extra">
+      <div class="pt-extra" id="candidatura">
         <p class="ed-prose">{C.trabajoP}</p>
+        <p class="ed-prose">{C.trabajoP15}</p>
         <p class="ed-prose">
           {C.trabajoP2} <a href={mailto(C.trabajoSubject)}>{EMAIL_ADAR}</a>, {C.trabajoAsunto}
           <strong>{C.trabajoSubject}</strong>.
         </p>
+        <p class="ed-prose pt-nota">{C.trabajoSubjectNota}</p>
+        <p class="ed-prose">{C.trabajoQue}</p>
+        <ul class="rc-when-list rc-managers">
+          {C.trabajoLista.map((x) => <li>{x}</li>)}
+        </ul>
       </div>
     )}
   </div>

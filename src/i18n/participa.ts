@@ -31,11 +31,22 @@ export const PARTICIPA = {
       'El asunto no es un capricho: sirve para filtrar el correo y no perder nada entre lo demás.',
 
     trabajoP:
-      'A lo largo del año abrimos plazas de prácticas y buscamos gente para producción, comunicación y documentación del festival. Cuando haya alguna plaza aparece en esta página.',
+      'Con la subvención recién concedida vamos a necesitar contratar, y preferimos tener antes a quién llamar. Por eso esto es una bolsa y no una oferta cerrada: déjanos tu trabajo ahora y, cuando salga un proyecto que encaje contigo, te escribimos.',
+    trabajoP15:
+      'Los contratos son temporales y por proyecto. La retribución y las fechas se fijan en cada contrato, y cuando haya un puesto concreto se publica aquí con sus condiciones.',
     trabajoP2:
-      'Si quieres que te tengamos en cuenta antes de que salga nada, manda un correo a',
+      'Manda un correo a',
     trabajoAsunto: 'con el asunto',
-    trabajoSubject: 'TRABAJAR EN ADAR · Tu nombre',
+    trabajoSubject: 'TRABAJAR EN ADAR · Perfil · Tu nombre',
+    trabajoSubjectNota:
+      'Cambia «Perfil» por una de estas cuatro palabras: Sonido, Vídeo, Producción o Desarrollo. Sirve para clasificarlas y que no se pierda ninguna.',
+    trabajoQue: 'Cuéntanos en cuatro líneas quién eres, y añade:',
+    trabajoLista: [
+      'Enlaces a trabajos tuyos. Grabaciones, vídeos, proyectos producidos. Esto es lo primero que miramos.',
+      'Currículum, si lo tienes a mano.',
+      'Desde dónde te mueves y si puedes desplazarte a Asturias.',
+      'Tu disponibilidad aproximada a lo largo del año.',
+    ],
 
     archivoH: 'Convocatorias anteriores',
     archivoSub:
@@ -73,11 +84,22 @@ export const PARTICIPA = {
       'The subject line is not a whim: it lets us filter the inbox and lose nothing among everything else.',
 
     trabajoP:
-      'Over the year we open internship places and look for people for the festival’s production, communication and documentation. Whenever there is a place it appears on this page.',
+      'With the grant just awarded we are going to need to hire, and we would rather already know who to call. That is why this is a talent pool and not a closed vacancy: send us your work now and, when a project comes up that fits you, we write to you.',
+    trabajoP15:
+      'Contracts are temporary and project-based. Pay and dates are set in each contract, and whenever there is a specific post it is published here with its conditions.',
     trabajoP2:
-      'If you want us to keep you in mind before anything is published, send an email to',
+      'Send an email to',
     trabajoAsunto: 'with the subject line',
-    trabajoSubject: 'WORKING AT ADAR · Your name',
+    trabajoSubject: 'WORKING AT ADAR · Profile · Your name',
+    trabajoSubjectNota:
+      'Replace “Profile” with one of these four words: Sound, Video, Production or Development. It lets us sort them and lose none.',
+    trabajoQue: 'Tell us in four lines who you are, and add:',
+    trabajoLista: [
+      'Links to your work. Recordings, videos, projects you have produced. This is the first thing we look at.',
+      'A CV, if you have one to hand.',
+      'Where you are based and whether you can travel to Asturias.',
+      'Roughly when you are available over the year.',
+    ],
 
     archivoH: 'Past open calls',
     archivoSub:
@@ -115,11 +137,22 @@ export const PARTICIPA = {
       'L’asuntu nun ye un capricho: val pa filtrar el corréu y nun perder nada ente lo demás.',
 
     trabajoP:
-      'A lo llargo del añu abrimos places de práutiques y buscamos xente pa producción, comunicación y documentación del festival. Cuando haya dalguna plaza apaez nesta páxina.',
+      'Cola subvención acabante de conceder vamos necesitar contratar, y preferimos tener enantes a quién llamar. Por eso esto ye una bolsa y non una oferta zarrada: déxamos el to trabayu agora y, cuando salga un proyeutu qu’encaxe contigo, escribímoste.',
+    trabajoP15:
+      'Los contratos son temporales y por proyeutu. La retribución y les feches fíxense en cada contratu, y cuando haya un puestu concretu publícase equí coles sos condiciones.',
     trabajoP2:
-      'Si quies que te tengamos en cuenta enantes de que salga nada, manda un corréu a',
+      'Manda un corréu a',
     trabajoAsunto: 'col asuntu',
-    trabajoSubject: 'TRABAYAR N’ADAR · El to nome',
+    trabajoSubject: 'TRABAYAR N’ADAR · Perfil · El to nome',
+    trabajoSubjectNota:
+      'Cambia «Perfil» por una d’estes cuatro pallabres: Soníu, Vídeu, Producción o Desarrollu. Val pa clasificales y que nun se pierda nenguna.',
+    trabajoQue: 'Cuéntamos en cuatro llinies quién yes, y amiesta:',
+    trabajoLista: [
+      'Enllaces a trabayos tuyos. Grabaciones, vídeos, proyeutos producíos. Esto ye lo primero que miramos.',
+      'Currículum, si lu tienes a mano.',
+      'Dende ónde te mueves y si puedes desplazate a Asturies.',
+      'La to disponibilidá averada a lo llargo del añu.',
+    ],
 
     archivoH: 'Convocatories anteriores',
     archivoSub:
