@@ -31,7 +31,7 @@ export const PARTICIPA = {
       'El asunto no es un capricho: sirve para filtrar el correo y no perder nada entre lo demás.',
 
     trabajoP:
-      'Con la subvención recién concedida vamos a necesitar contratar, y preferimos tener antes a quién llamar. Por eso esto es una bolsa y no una oferta cerrada: déjanos tu trabajo ahora y, cuando salga un proyecto que encaje contigo, te escribimos.',
+      'Vamos a necesitar contratar y preferimos tener antes a quién llamar. Por eso esto es una bolsa y no una oferta cerrada: déjanos tu trabajo ahora y, cuando salga un proyecto que encaje contigo, te escribimos.',
     trabajoP15:
       'Los contratos son temporales y por proyecto. La retribución y las fechas se fijan en cada contrato, y cuando haya un puesto concreto se publica aquí con sus condiciones.',
     trabajoP2:
@@ -84,7 +84,7 @@ export const PARTICIPA = {
       'The subject line is not a whim: it lets us filter the inbox and lose nothing among everything else.',
 
     trabajoP:
-      'With the grant just awarded we are going to need to hire, and we would rather already know who to call. That is why this is a talent pool and not a closed vacancy: send us your work now and, when a project comes up that fits you, we write to you.',
+      'We are going to need to hire, and we would rather already know who to call. That is why this is a talent pool and not a closed vacancy: send us your work now and, when a project comes up that fits you, we write to you.',
     trabajoP15:
       'Contracts are temporary and project-based. Pay and dates are set in each contract, and whenever there is a specific post it is published here with its conditions.',
     trabajoP2:
@@ -137,7 +137,7 @@ export const PARTICIPA = {
       'L’asuntu nun ye un capricho: val pa filtrar el corréu y nun perder nada ente lo demás.',
 
     trabajoP:
-      'Cola subvención acabante de conceder vamos necesitar contratar, y preferimos tener enantes a quién llamar. Por eso esto ye una bolsa y non una oferta zarrada: déxamos el to trabayu agora y, cuando salga un proyeutu qu’encaxe contigo, escribímoste.',
+      'Vamos necesitar contratar y preferimos tener enantes a quién llamar. Por eso esto ye una bolsa y non una oferta zarrada: déxamos el to trabayu agora y, cuando salga un proyeutu qu’encaxe contigo, escribímoste.',
     trabajoP15:
       'Los contratos son temporales y por proyeutu. La retribución y les feches fíxense en cada contratu, y cuando haya un puestu concretu publícase equí coles sos condiciones.',
     trabajoP2:
