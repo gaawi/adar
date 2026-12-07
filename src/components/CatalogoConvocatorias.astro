@@ -7,11 +7,12 @@
 // página es estática, no hay peticiones ni recarga. Sin JS se ven las doce,
 // que es un resultado razonable.
 import type { Lang } from '../i18n/strings.ts';
-import ConvocatoriaCard from './ConvocatoriaCard.astro';
 import IconoFamilia from './IconoFamilia.astro';
 import {
   CONVOCATORIAS,
   PUBLICOS,
+  diasRestantes,
+  ediciones,
   publicoDeFamilia,
   type Estado,
 } from '../data/convocatorias.ts';
@@ -33,6 +34,11 @@ const COPY = {
     vacio: 'No hay ninguna convocatoria con ese filtro.',
     limpiar: 'Quitar filtros',
     anio: 'Año',
+    plazo: 'Plazo',
+    abrir: 'Ver detalles',
+    edicionesH: 'Ediciones anteriores',
+    financia: 'Financiada por',
+    dias: (n: number) => (n === 1 ? 'queda 1 día' : `quedan ${n} días`),
   },
   en: {
     filtros: 'Filter',
@@ -45,6 +51,11 @@ const COPY = {
     vacio: 'No calls match that filter.',
     limpiar: 'Clear filters',
     anio: 'Year',
+    plazo: 'Deadline',
+    abrir: 'See details',
+    edicionesH: 'Previous editions',
+    financia: 'Funded by',
+    dias: (n: number) => (n === 1 ? '1 day left' : `${n} days left`),
   },
   ast: {
     filtros: 'Filtrar',
@@ -57,14 +68,40 @@ const COPY = {
     vacio: 'Nun hai nenguna convocatoria con esi filtru.',
     limpiar: 'Quitar filtros',
     anio: 'Añu',
+    plazo: 'Plazu',
+    abrir: 'Ver detalles',
+    edicionesH: 'Ediciones anteriores',
+    financia: 'Financiada por',
+    dias: (n: number) => (n === 1 ? 'queda 1 día' : `queden ${n} díes`),
   },
 }[lang];
 
 // Orden del catálogo: lo que se puede solicitar hoy primero, lo cerrado al
 // final; dentro de cada grupo, el orden en que están escritas.
 const PESO: Record<Estado, number> = { abierta: 0, permanente: 1, proxima: 2, cerrada: 3 };
+
+// En la lista el estado va encima del plazo, así que basta una palabra: la
+// etiqueta larga de ETIQUETA repetiría lo que ya dice el plazo debajo
+// («Abierta todo el año» sobre «Todo el año»).
+const CORTO: Record<Estado, Record<Lang, string>> = {
+  abierta: { es: 'Abierta', en: 'Open', ast: 'Abierta' },
+  permanente: { es: 'Abierta', en: 'Open', ast: 'Abierta' },
+  proxima: { es: 'Próximamente', en: 'Coming soon', ast: 'Próximamente' },
+  cerrada: { es: 'Cerrada', en: 'Closed', ast: 'Zarrada' },
+};
 const filas = [...CONVOCATORIAS]
-  .map((c) => ({ c, pub: publicoDeFamilia(c.familia) }))
+  .map((c) => {
+    const dias = diasRestantes(c);
+    return {
+      c,
+      pub: publicoDeFamilia(c.familia),
+      // El plazo corto; si no lo hay, la frase larga sirve de respaldo.
+      plazo: c.plazo?.[lang] ?? c.cuando[lang],
+      // La cuenta atrás solo cuando aprieta: un año por delante no es urgente.
+      urge: dias !== null && dias >= 0 && dias <= 45 ? COPY.dias(dias) : null,
+      pasadas: ediciones(c.id),
+    };
+  })
   .sort((a, b) => PESO[a.c.estado] - PESO[b.c.estado]);
 
 const abiertasN = filas.filter((f) => f.c.estado !== 'cerrada').length;
@@ -157,14 +194,73 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     <p class="ct-count" data-count aria-live="polite">{COPY.nResultados(abiertasN)}</p>
 
     <ul class="ct-list" data-lista>
-      {filas.map(({ c, pub }) => (
+      {filas.map(({ c, pub, plazo, urge, pasadas }) => (
         <li
           class="ct-row"
           data-publico={pub?.slug ?? ''}
           data-estado={c.estado === 'cerrada' ? 'anteriores' : 'abiertas'}
           data-anio={c.anio ? String(c.anio) : ''}
         >
-          <ConvocatoriaCard c={c} lang={lang} />
+          {/* <details> y no un acordeón a mano: se abre con teclado, el
+              buscador del navegador encuentra dentro y funciona sin JS. */}
+          <details class={`ct-d cv-${c.estado}`}>
+            <summary class="ct-sum">
+              <span class="ct-sum-ic"><IconoFamilia familia={c.familia} size={19} /></span>
+              <span class="ct-sum-t">
+                <b>{c.titulo[lang]}</b>
+                <i>{c.paraQuien[lang]}</i>
+              </span>
+              {c.financiadores && (
+                <span class="ct-sum-logos">
+                  {c.financiadores.map((f) => (
+                    <img src={f.src} alt={f.alt} title={f.alt} loading="lazy" />
+                  ))}
+                </span>
+              )}
+              <span class="ct-sum-plazo">
+                <em>{CORTO[c.estado][lang]}</em>
+                <b>{plazo}</b>
+                {urge && <u>{urge}</u>}
+              </span>
+              <span class="ct-sum-x" aria-hidden="true"></span>
+            </summary>
+
+            <div class="ct-body">
+              <p class="ct-que">{c.que[lang]}</p>
+
+              {c.financiadores && (
+                <div class="ct-fin">
+                  <p class="ct-fin-h">{COPY.financia}</p>
+                  <div class="ct-fin-logos">
+                    {c.financiadores.map((f) => (
+                      <img src={f.src} alt={f.alt} loading="lazy" />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {pasadas.length > 0 && (
+                <div class="ct-ed">
+                  <p class="ct-ed-h">{COPY.edicionesH}</p>
+                  <ul>
+                    {pasadas.map((e) => {
+                      const eh = e.href?.[lang];
+                      const rot = e.edicion?.[lang] ?? e.titulo[lang];
+                      return <li>{eh ? <a href={eh}>{rot}</a> : rot}</li>;
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              {c.href?.[lang] && (
+                <p class="ct-cta">
+                  <a href={c.href[lang]}>
+                    {c.cta?.[lang] ?? COPY.abrir} <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          </details>
         </li>
       ))}
     </ul>
@@ -272,29 +368,166 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     color: var(--muted);
     margin: 0 0 16px;
   }
-  body.page .entry-content .ct-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 18px;
-  }
+  body.page .entry-content .ct-list { list-style: none; margin: 0; padding: 0; }
   body.page .entry-content .ct-list > li {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
+    border-top: 1px solid var(--line, rgba(10, 9, 7, 0.14));
   }
   body.page .entry-content .ct-list > li::before,
   body.page .entry-content .ct-list > li::marker { content: none; }
-  body.page .entry-content .ct-list > li > .cv-card { flex: 1 1 auto; }
+  body.page .entry-content .ct-list > li:last-child {
+    border-bottom: 1px solid var(--line, rgba(10, 9, 7, 0.14));
+  }
+  /* Una fila oculta por el filtro no debe dejar su borde pintado. */
   body.page .entry-content .ct-row[hidden] { display: none; }
 
-  /* Las ediciones anteriores se enseñan dentro de su convocatoria mientras
-     las cerradas no se estén listando. Cuando sí se listan, cada una es su
-     propia fila y repetirlas sobraría. */
-  body.page .entry-content .ct[data-cerradas] .cv-ed { display: none; }
+  /* ── La fila cerrada ──────────────────────────────────────────────── */
+  body.page .entry-content .ct-sum {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto auto 20px;
+    align-items: center;
+    gap: 0 16px;
+    padding: 16px 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+  body.page .entry-content .ct-sum::-webkit-details-marker { display: none; }
+  body.page .entry-content .ct-sum::marker { content: none; }
+  body.page .entry-content .ct-sum:hover { background: rgba(10, 9, 7, 0.03); }
+  body.page .entry-content .ct-d[open] > .ct-sum { background: rgba(10, 9, 7, 0.03); }
+  body.page .entry-content .ct-sum:focus-visible { outline: 2px solid #9a5b12; outline-offset: -2px; }
+
+  body.page .entry-content .ct-sum-ic { color: var(--muted); }
+  body.page .entry-content .ct-d.cv-permanente > .ct-sum .ct-sum-ic,
+  body.page .entry-content .ct-d.cv-abierta > .ct-sum .ct-sum-ic { color: #1d6b3f; }
+  body.page .entry-content .ct-d.cv-proxima > .ct-sum .ct-sum-ic { color: #9a5b12; }
+
+  body.page .entry-content .ct-sum-t { min-width: 0; }
+  body.page .entry-content .ct-sum-t b {
+    display: block;
+    font-family: var(--font-voz);
+    font-weight: var(--peso-titulo, 700);
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--ink, #0a0907);
+  }
+  body.page .entry-content .ct-sum-t i {
+    display: block;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  body.page .entry-content .ct-sum-logos { display: flex; align-items: center; gap: 10px; }
+  body.page .entry-content .ct-sum-logos img { height: 22px; width: auto; display: block; }
+
+  /* El plazo, que es lo que se viene a mirar: alineado y siempre en el
+     mismo sitio para poder recorrer la columna con la vista. */
+  body.page .entry-content .ct-sum-plazo {
+    text-align: right;
+    min-width: 11rem;
+    font-family: var(--font-mono);
+  }
+  body.page .entry-content .ct-sum-plazo em {
+    display: block;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  body.page .entry-content .ct-d.cv-permanente > .ct-sum .ct-sum-plazo em,
+  body.page .entry-content .ct-d.cv-abierta > .ct-sum .ct-sum-plazo em { color: #1d6b3f; }
+  body.page .entry-content .ct-d.cv-proxima > .ct-sum .ct-sum-plazo em { color: #9a5b12; }
+  body.page .entry-content .ct-sum-plazo b {
+    display: block;
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink, #0a0907);
+    margin-top: 2px;
+  }
+  body.page .entry-content .ct-d.cv-cerrada > .ct-sum .ct-sum-plazo b { color: var(--muted); }
+  body.page .entry-content .ct-sum-plazo u {
+    display: block;
+    text-decoration: none;
+    font-size: 12px;
+    color: #a32015;
+    margin-top: 2px;
+  }
+
+  /* La cruz gira al abrir: un «+» que se convierte en «×». */
+  body.page .entry-content .ct-sum-x {
+    position: relative;
+    width: 15px;
+    height: 15px;
+    justify-self: end;
+    transition: transform 0.18s ease;
+  }
+  body.page .entry-content .ct-sum-x::before,
+  body.page .entry-content .ct-sum-x::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1.5px;
+    background: var(--ink, #0a0907);
+  }
+  body.page .entry-content .ct-sum-x::after { transform: rotate(90deg); }
+  body.page .entry-content .ct-d[open] > .ct-sum .ct-sum-x { transform: rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    body.page .entry-content .ct-sum-x { transition: none; }
+  }
+
+  /* ── El desplegable ───────────────────────────────────────────────── */
+  body.page .entry-content .ct-body {
+    padding: 2px 40px 24px 40px;
+    max-width: 52rem;
+  }
+  body.page .entry-content .ct-body .ct-que {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  body.page .entry-content .ct-fin { margin: 18px 0 0; }
+  body.page .entry-content .ct-fin-h,
+  body.page .entry-content .ct-ed-h {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  body.page .entry-content .ct-fin-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  body.page .entry-content .ct-fin-logos img { height: 38px; width: auto; display: block; }
+
+  body.page .entry-content .ct-ed { margin: 18px 0 0; }
+  body.page .entry-content .ct-ed ul { list-style: none; margin: 0; padding: 0; }
+  body.page .entry-content .ct-ed li {
+    list-style: none;
+    margin: 0 0 4px;
+    padding: 0;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  body.page .entry-content .ct-ed li::before,
+  body.page .entry-content .ct-ed li::marker { content: none; }
+  body.page .entry-content .ct-ed a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(10, 9, 7, 0.25);
+  }
+  body.page .entry-content .ct-cta { margin: 18px 0 0; font-size: 14.5px; }
+  body.page .entry-content .ct-cta a {
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+  }
 
   body.page .entry-content .ct-vacio { margin: 0; font-size: 15px; }
   body.page .entry-content .ct-limpiar {
@@ -332,7 +565,25 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
       font-size: 14px;
     }
     body.page .entry-content .ct-f.is-on { border-color: var(--ink, #0a0907); }
-    body.page .entry-content .ct-list { grid-template-columns: 1fr; gap: 14px; }
+    body.page .entry-content .ct-sum {
+      grid-template-columns: 24px minmax(0, 1fr) 20px;
+      gap: 0 12px;
+      padding: 15px 2px;
+    }
+    /* El plazo baja bajo el título, alineado con él, y los logos con él. */
+    body.page .entry-content .ct-sum-plazo {
+      grid-column: 2;
+      text-align: left;
+      min-width: 0;
+      margin-top: 9px;
+    }
+    body.page .entry-content .ct-sum-logos {
+      grid-column: 2;
+      margin-top: 11px;
+    }
+    body.page .entry-content .ct-sum-x { grid-row: 1; grid-column: 3; align-self: start; margin-top: 5px; }
+    body.page .entry-content .ct-body { padding: 2px 2px 22px 36px; }
+    body.page .entry-content .ct-fin-logos img { height: 32px; }
   }
 </style>
 

@@ -241,12 +241,28 @@ export interface Convocatoria {
   padre?: string;
   /** Rótulo corto para la lista de ediciones. Si falta se usa el título. */
   edicion?: Record<Lang, string>;
+  /**
+   * El plazo en dos o tres palabras, para la columna de la lista. `cuando`
+   * es una frase y ahí no cabe; esto es lo que se lee de un vistazo.
+   */
+  plazo?: Record<Lang, string>;
+  /**
+   * Quién la financia. Solo las que llevan dinero de fuera: el emblema de la
+   * Unión Europea en una convocatoria suya no es decoración, es condición
+   * del convenio.
+   */
+  financiadores?: { src: string; alt: string }[];
 }
 
 export const CONVOCATORIAS: Convocatoria[] = [
   // ── ABIERTAS TODO EL AÑO ─────────────────────────────────────────────
   {
     id: 'propuestas-artisticas',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'programacion',
     estado: 'permanente',
     destacada: true,
@@ -283,6 +299,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'residencias-cofinanciadas',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'residencias',
     estado: 'permanente',
     destacada: true,
@@ -319,6 +340,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'colaboraciones',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'colaboracion',
     estado: 'permanente',
     titulo: {
@@ -358,6 +384,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   // ── PRÓXIMAS ─────────────────────────────────────────────────────────
   {
     id: 'adar-next',
+    plazo: {
+      es: 'Se abre en diciembre de 2026',
+      en: 'Opens in December 2026',
+      ast: 'Ábrese n’avientu de 2026',
+    },
     familia: 'programacion',
     estado: 'proxima',
     destacada: true,
@@ -386,6 +417,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'residencias-financiadas',
+    plazo: {
+      es: 'Sin convocatoria abierta',
+      en: 'No open call',
+      ast: 'Ensin convocatoria abierta',
+    },
     familia: 'residencias',
     estado: 'proxima',
     titulo: {
@@ -417,6 +453,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'horreos',
+    plazo: {
+      es: 'Anual · fechas por anunciar',
+      en: 'Annual · dates to be announced',
+      ast: 'Añal · feches por anunciar',
+    },
     familia: 'territorio',
     estado: 'proxima',
     titulo: {
@@ -448,6 +489,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-sonido',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
@@ -487,6 +533,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-video',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
@@ -526,6 +577,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-produccion',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
@@ -565,6 +621,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-desarrollo',
+    plazo: {
+      es: 'Todo el año',
+      en: 'All year round',
+      ast: 'Tol añu',
+    },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
@@ -606,6 +667,17 @@ export const CONVOCATORIAS: Convocatoria[] = [
   // ── ARCHIVO ──────────────────────────────────────────────────────────
   {
     id: 'residencias-cme-2026-27',
+    financiadores: [
+      {
+        src: '/logos/ue-goethe.webp',
+        alt: 'Financiado por la Unión Europea · Goethe-Institut',
+      },
+    ],
+    plazo: {
+      es: 'Cerró el 28 de septiembre de 2026',
+      en: 'Closed 28 September 2026',
+      ast: 'Zarró’l 28 de setiembre de 2026',
+    },
     familia: 'residencias',
     estado: 'cerrada',
     anio: 2026,
@@ -644,6 +716,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'compositor-residente-2026',
+    plazo: {
+      es: 'Edición 2026',
+      en: '2026 edition',
+      ast: 'Edición 2026',
+    },
     familia: 'residencias',
     estado: 'cerrada',
     anio: 2026,
