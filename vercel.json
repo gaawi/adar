@@ -4,8 +4,80 @@
   "trailingSlash": true,
   "framework": "astro",
   "redirects": [
-    { "source": "/category/:slug", "destination": "/es/category/:slug/", "permanent": true },
-    { "source": "/tag/:slug", "destination": "/es/tag/:slug/", "permanent": true },
-    { "source": "/", "destination": "/es/adar/", "permanent": false }
+    {
+      "source": "/category/:slug",
+      "destination": "/es/category/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:slug",
+      "destination": "/es/tag/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/es/adar/",
+      "permanent": false
+    },
+    {
+      "source": "/es/participa/artistas",
+      "destination": "/es/participa/#artistas",
+      "permanent": false
+    },
+    {
+      "source": "/es/participa/salas",
+      "destination": "/es/participa/#salas",
+      "permanent": false
+    },
+    {
+      "source": "/es/participa/espacios",
+      "destination": "/es/participa/#espacios",
+      "permanent": false
+    },
+    {
+      "source": "/es/participa/equipo",
+      "destination": "/es/participa/#equipo",
+      "permanent": false
+    },
+    {
+      "source": "/en/participa/artistas",
+      "destination": "/en/participa/#artistas",
+      "permanent": false
+    },
+    {
+      "source": "/en/participa/salas",
+      "destination": "/en/participa/#salas",
+      "permanent": false
+    },
+    {
+      "source": "/en/participa/espacios",
+      "destination": "/en/participa/#espacios",
+      "permanent": false
+    },
+    {
+      "source": "/en/participa/equipo",
+      "destination": "/en/participa/#equipo",
+      "permanent": false
+    },
+    {
+      "source": "/ast/participa/artistas",
+      "destination": "/ast/participa/#artistas",
+      "permanent": false
+    },
+    {
+      "source": "/ast/participa/salas",
+      "destination": "/ast/participa/#salas",
+      "permanent": false
+    },
+    {
+      "source": "/ast/participa/espacios",
+      "destination": "/ast/participa/#espacios",
+      "permanent": false
+    },
+    {
+      "source": "/ast/participa/equipo",
+      "destination": "/ast/participa/#equipo",
+      "permanent": false
+    }
   ]
 }

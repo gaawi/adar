@@ -1,18 +1,20 @@
 ---
-// El reparto. No lista convocatorias: pregunta quién eres y te manda a tu
-// página. Un artista y un programador de sala no buscan lo mismo, y tenerlos
-// en la misma página obligaba a los dos a saltarse la mitad.
+// Participa, en una sola página: un catálogo de convocatorias con los filtros
+// a la izquierda y todas —de todos los años, abiertas y cerradas— en la
+// columna principal.
 //
-// Lo único que sí se queda aquí es el archivo completo, porque mirar lo que
-// se ha convocado antes no depende de quién seas.
+// Antes esto eran cinco páginas (un reparto y cuatro públicos). Se navegaba
+// para llegar a cuatro tarjetas, y el histórico quedaba en un cajón aparte.
+// Filtrar es más rápido que navegar cuando el catálogo cabe en una pantalla.
+// Las direcciones viejas siguen funcionando: vercel.json las manda aquí con
+// su ancla, y el ancla preselecciona el filtro.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Hero from '../../../components/Hero.astro';
-import IconoFamilia from '../../../components/IconoFamilia.astro';
+import CatalogoConvocatorias from '../../../components/CatalogoConvocatorias.astro';
 import ParticipaEstilos from '../../../components/ParticipaEstilos.astro';
 import type { Lang } from '../../../i18n/strings.ts';
 import { LANGS } from '../../../i18n/strings.ts';
-import { copyParticipa, EMAIL_ADAR } from '../../../i18n/participa.ts';
-import { FAMILIAS, PUBLICOS, archivo, urlPublico } from '../../../data/convocatorias.ts';
+import { copyParticipa, EMAIL_ADAR, mailto } from '../../../i18n/participa.ts';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -22,16 +24,6 @@ const lang = Astro.params.lang as Lang;
 const C = copyParticipa(lang);
 
 const IMG = 'https://creartbox-media-cdn.b-cdn.net/adarimages/residency/IMG_4385.JPG';
-
-// El histórico vive dentro de cada convocatoria —ahí es donde se entiende—,
-// así que aquí no se repiten las tarjetas: se deja una línea de tiempo, que
-// es lo que sirve para mirar de un vistazo todo lo que se ha convocado.
-const historial = archivo().map((c) => {
-  const fam = FAMILIAS.find((f) => f.id === c.familia);
-  const pub = PUBLICOS.find((p) => p.familias.includes(c.familia));
-  return { c, fam, pub };
-});
-
 const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/participa/`]));
 ---
 
@@ -57,47 +49,41 @@ const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/participa/`]
       </div>
     </section>
 
-    <section class="ed-section" id="quien-eres">
+    <section class="ed-section" id="convocatorias">
       <div class="ed-wrap">
-        <div class="ed-head">
-          <h2>{C.quienEres}</h2>
-          <p class="ed-lede">{C.quienEresSub}</p>
-        </div>
-        <ul class="pt-publicos">
-          {PUBLICOS.map((p) => (
-            <li>
-              <a href={urlPublico(p.slug, lang)}>
-                <span class="pt-pub-ic"><IconoFamilia familia={p.icono} size={30} /></span>
-                <span class="pt-pub-t">{p.titulo[lang]}</span>
-                <span class="pt-pub-q">{p.quien[lang]}</span>
-                <span class="pt-pub-n">{C.verRuta} <span aria-hidden="true">→</span></span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <CatalogoConvocatorias lang={lang} />
       </div>
     </section>
 
-    <section class="ed-section" id="archivo">
+    <!-- Las dos vías que no se resuelven en su propia página sino con un
+         correo: aquí está el cómo, y hacia aquí apuntan sus tarjetas. -->
+    <section class="ed-section" id="colaboraciones">
       <div class="ed-wrap">
-        <div class="ed-head">
-          <h2>{C.archivoH}</h2>
-          <p class="ed-lede">{C.archivoSub}</p>
-        </div>
-        <ol class="pt-hist">
-          {historial.map(({ c, fam, pub }) => (
-            <li>
-              <span class="pt-hist-anio">{c.anio ?? '—'}</span>
-              <span class="pt-hist-ic"><IconoFamilia familia={c.familia} size={16} /></span>
-              <span class="pt-hist-t">
-                {c.href?.[lang] ? <a href={c.href[lang]}>{c.titulo[lang]}</a> : c.titulo[lang]}
-              </span>
-              <span class="pt-hist-via">
-                {pub ? <a href={urlPublico(pub.slug, lang)}>{fam?.titulo[lang]}</a> : fam?.titulo[lang]}
-              </span>
-            </li>
-          ))}
-        </ol>
+        <div class="ed-head"><h2>{C.colabH}</h2></div>
+        <p class="ed-prose">{C.colabP1}</p>
+        <p class="ed-prose">{C.colabP2}</p>
+        <p class="ed-prose">
+          {C.colabP3} <a href={mailto(C.colabSubject)}>{EMAIL_ADAR}</a>, {C.colabAsunto}
+          <strong>{C.colabSubject}</strong>.
+        </p>
+        <p class="ed-prose pt-nota">{C.colabNota}</p>
+      </div>
+    </section>
+
+    <section class="ed-section" id="candidatura">
+      <div class="ed-wrap">
+        <div class="ed-head"><h2>{C.trabajoH}</h2></div>
+        <p class="ed-prose">{C.trabajoP}</p>
+        <p class="ed-prose">{C.trabajoP15}</p>
+        <p class="ed-prose">
+          {C.trabajoP2} <a href={mailto(C.trabajoSubject)}>{EMAIL_ADAR}</a>, {C.trabajoAsunto}
+          <strong>{C.trabajoSubject}</strong>.
+        </p>
+        <p class="ed-prose pt-nota">{C.trabajoSubjectNota}</p>
+        <p class="ed-prose">{C.trabajoQue}</p>
+        <ul class="rc-when-list rc-managers">
+          {C.trabajoLista.map((x) => <li>{x}</li>)}
+        </ul>
       </div>
     </section>
 

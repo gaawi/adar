@@ -344,9 +344,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
     // Absoluto y no un ancla suelta: esta tarjeta sale también en el carril
     // de la página de residencias, donde esa sección no existe.
     href: {
-      es: '/es/participa/salas/#colaboraciones',
-      en: '/en/participa/salas/#colaboraciones',
-      ast: '/ast/participa/salas/#colaboraciones',
+      es: '/es/participa/#colaboraciones',
+      en: '/en/participa/#colaboraciones',
+      ast: '/ast/participa/#colaboraciones',
     },
     cta: {
       es: 'Cómo proponer una colaboración',
@@ -475,9 +475,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
     },
     href: {
-      es: '/es/participa/equipo/#candidatura',
-      en: '/en/participa/equipo/#candidatura',
-      ast: '/ast/participa/equipo/#candidatura',
+      es: '/es/participa/#candidatura',
+      en: '/en/participa/#candidatura',
+      ast: '/ast/participa/#candidatura',
     },
     cta: {
       es: 'Cómo mandar la candidatura',
@@ -514,9 +514,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
     },
     href: {
-      es: '/es/participa/equipo/#candidatura',
-      en: '/en/participa/equipo/#candidatura',
-      ast: '/ast/participa/equipo/#candidatura',
+      es: '/es/participa/#candidatura',
+      en: '/en/participa/#candidatura',
+      ast: '/ast/participa/#candidatura',
     },
     cta: {
       es: 'Cómo mandar la candidatura',
@@ -553,9 +553,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
     },
     href: {
-      es: '/es/participa/equipo/#candidatura',
-      en: '/en/participa/equipo/#candidatura',
-      ast: '/ast/participa/equipo/#candidatura',
+      es: '/es/participa/#candidatura',
+      en: '/en/participa/#candidatura',
+      ast: '/ast/participa/#candidatura',
     },
     cta: {
       es: 'Cómo mandar la candidatura',
@@ -592,9 +592,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
     },
     href: {
-      es: '/es/participa/equipo/#candidatura',
-      en: '/en/participa/equipo/#candidatura',
-      ast: '/ast/participa/equipo/#candidatura',
+      es: '/es/participa/#candidatura',
+      en: '/en/participa/#candidatura',
+      ast: '/ast/participa/#candidatura',
     },
     cta: {
       es: 'Cómo mandar la candidatura',

@@ -1,0 +1,435 @@
+---
+// Catálogo de convocatorias: filtros a la izquierda y todas las convocatorias
+// —de todos los años, abiertas y cerradas— en la columna principal. La idea
+// es la de una tienda: se filtra, no se navega.
+//
+// Todo el filtrado es del navegador sobre atributos `data-` ya pintados: la
+// página es estática, no hay peticiones ni recarga. Sin JS se ven las doce,
+// que es un resultado razonable.
+import type { Lang } from '../i18n/strings.ts';
+import ConvocatoriaCard from './ConvocatoriaCard.astro';
+import IconoFamilia from './IconoFamilia.astro';
+import {
+  CONVOCATORIAS,
+  PUBLICOS,
+  publicoDeFamilia,
+  type Estado,
+} from '../data/convocatorias.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const COPY = {
+  es: {
+    filtros: 'Filtrar',
+    paraQuien: 'Para quién',
+    estado: 'Estado',
+    todo: 'Todas',
+    abiertas: 'Abiertas',
+    anteriores: 'Anteriores',
+    nResultados: (n: number) => (n === 1 ? '1 convocatoria' : `${n} convocatorias`),
+    vacio: 'No hay ninguna convocatoria con ese filtro.',
+    limpiar: 'Quitar filtros',
+    anio: 'Año',
+  },
+  en: {
+    filtros: 'Filter',
+    paraQuien: 'Who it is for',
+    estado: 'Status',
+    todo: 'All',
+    abiertas: 'Open',
+    anteriores: 'Past',
+    nResultados: (n: number) => (n === 1 ? '1 open call' : `${n} open calls`),
+    vacio: 'No calls match that filter.',
+    limpiar: 'Clear filters',
+    anio: 'Year',
+  },
+  ast: {
+    filtros: 'Filtrar',
+    paraQuien: 'Pa quién',
+    estado: 'Estáu',
+    todo: 'Toes',
+    abiertas: 'Abiertes',
+    anteriores: 'Anteriores',
+    nResultados: (n: number) => (n === 1 ? '1 convocatoria' : `${n} convocatories`),
+    vacio: 'Nun hai nenguna convocatoria con esi filtru.',
+    limpiar: 'Quitar filtros',
+    anio: 'Añu',
+  },
+}[lang];
+
+// Orden del catálogo: lo que se puede solicitar hoy primero, lo cerrado al
+// final; dentro de cada grupo, el orden en que están escritas.
+const PESO: Record<Estado, number> = { abierta: 0, permanente: 1, proxima: 2, cerrada: 3 };
+const filas = [...CONVOCATORIAS]
+  .map((c) => ({ c, pub: publicoDeFamilia(c.familia) }))
+  .sort((a, b) => PESO[a.c.estado] - PESO[b.c.estado]);
+
+const abiertasN = filas.filter((f) => f.c.estado !== 'cerrada').length;
+const cerradasN = filas.length - abiertasN;
+
+// Recuentos por público, al estilo de una tienda: saber cuántas hay antes de
+// pinchar evita el filtro que no devuelve nada.
+const porPublico = PUBLICOS.map((p) => ({
+  p,
+  n: filas.filter((f) => f.pub?.slug === p.slug).length,
+})).filter((x) => x.n > 0);
+
+// El año solo se ofrece como filtro cuando hay más de uno; con una sola
+// edición cerrada sería un desplegable de un elemento.
+const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
+  (a, b) => (b as number) - (a as number),
+) as number[];
+---
+
+<div class="ct" data-catalogo>
+  <!-- ── Filtros ─────────────────────────────────────────────────────── -->
+  <aside class="ct-side" aria-label={COPY.filtros}>
+    <div class="ct-side-in">
+      <div class="ct-group">
+        <p class="ct-group-h">{COPY.paraQuien}</p>
+        <ul class="ct-facets">
+          <li>
+            <button type="button" class="ct-f is-on" data-f="publico" data-v="">
+              <span>{COPY.todo}</span><b>{filas.length}</b>
+            </button>
+          </li>
+          {porPublico.map(({ p, n }) => (
+            <li>
+              <button type="button" class="ct-f" data-f="publico" data-v={p.slug}>
+                <IconoFamilia familia={p.icono} size={16} />
+                <span>{p.titulo[lang]}</span><b>{n}</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="ct-group">
+        <p class="ct-group-h">{COPY.estado}</p>
+        <ul class="ct-facets">
+          <li>
+            <button type="button" class="ct-f is-on" data-f="estado" data-v="abiertas">
+              <span class="ct-dot ct-dot-ok" aria-hidden="true"></span>
+              <span>{COPY.abiertas}</span><b>{abiertasN}</b>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ct-f" data-f="estado" data-v="anteriores">
+              <span class="ct-dot ct-dot-off" aria-hidden="true"></span>
+              <span>{COPY.anteriores}</span><b>{cerradasN}</b>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ct-f" data-f="estado" data-v="">
+              <span>{COPY.todo}</span><b>{filas.length}</b>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      {anios.length > 1 && (
+        <div class="ct-group">
+          <p class="ct-group-h">{COPY.anio}</p>
+          <ul class="ct-facets">
+            <li>
+              <button type="button" class="ct-f is-on" data-f="anio" data-v="">
+                <span>{COPY.todo}</span>
+              </button>
+            </li>
+            {anios.map((a) => (
+              <li>
+                <button type="button" class="ct-f" data-f="anio" data-v={String(a)}>
+                  <span>{a}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </aside>
+
+  <!-- ── Resultados ──────────────────────────────────────────────────── -->
+  <div class="ct-main">
+    <p class="ct-count" data-count aria-live="polite">{COPY.nResultados(abiertasN)}</p>
+
+    <ul class="ct-list" data-lista>
+      {filas.map(({ c, pub }) => (
+        <li
+          class="ct-row"
+          data-publico={pub?.slug ?? ''}
+          data-estado={c.estado === 'cerrada' ? 'anteriores' : 'abiertas'}
+          data-anio={c.anio ? String(c.anio) : ''}
+        >
+          <ConvocatoriaCard c={c} lang={lang} />
+        </li>
+      ))}
+    </ul>
+
+    <p class="ct-vacio" data-vacio hidden>
+      {COPY.vacio} <button type="button" class="ct-limpiar" data-limpiar>{COPY.limpiar}</button>
+    </p>
+  </div>
+</div>
+
+<style is:global>
+  body.page .entry-content .ct {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+  }
+  /* min-width:0 es imprescindible: un hijo de grid vale por defecto
+     min-width:auto, así que un rótulo largo («Salas, festivales e
+     instituciones») ensancha la columna y se sale encima de las tarjetas. */
+  body.page .entry-content .ct-side { min-width: 0; }
+  body.page .entry-content .ct-side-in { position: sticky; top: 104px; }
+
+  body.page .entry-content .ct-group { margin: 0 0 26px; }
+  body.page .entry-content .ct-group:last-child { margin-bottom: 0; }
+  body.page .entry-content .ct-group-h {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line, rgba(10, 9, 7, 0.14));
+  }
+  body.page .entry-content .ct-facets { list-style: none; margin: 0; padding: 0; }
+  /* El tema heredado pone list-style en el propio <li>: el cuadradito lo
+     dibuja su ::marker, así que hay que apagarlo ahí y no en el <ul>. */
+  body.page .entry-content .ct-facets > li {
+    list-style: none;
+    margin: 0 0 2px;
+    padding: 0;
+  }
+  body.page .entry-content .ct-facets > li::before,
+  body.page .entry-content .ct-facets > li::marker { content: none; }
+
+  body.page .entry-content .ct-f {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 8px 9px;
+    margin: 0;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--ink, #0a0907);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    /* El tema heredado pone `white-space: nowrap` en los botones, y con eso
+       el rótulo largo se pinta fuera de su caja sin ensancharla: medirla no
+       delata nada, solo se ve en la captura. Aquí tiene que poder partirse. */
+    white-space: normal;
+  }
+  body.page .entry-content .ct-f > span:not(.ct-dot) {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  body.page .entry-content .ct-f > b {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  body.page .entry-content .ct-f:hover { background: rgba(10, 9, 7, 0.05); }
+  body.page .entry-content .ct-f.is-on { background: var(--ink, #0a0907); color: #fff; }
+  body.page .entry-content .ct-f.is-on > b { color: rgba(255, 255, 255, 0.65); }
+  body.page .entry-content .ct-f:focus-visible { outline: 2px solid #9a5b12; outline-offset: 1px; }
+  body.page .entry-content .ct-f[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+  body.page .entry-content .ct-f[disabled]:hover { background: none; }
+
+  body.page .entry-content .ct-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+  body.page .entry-content .ct-dot-ok { background: #1d6b3f; }
+  body.page .entry-content .ct-dot-off { background: rgba(10, 9, 7, 0.3); }
+
+  body.page .entry-content .ct-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  body.page .entry-content .ct-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  body.page .entry-content .ct-list > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+  body.page .entry-content .ct-list > li::before,
+  body.page .entry-content .ct-list > li::marker { content: none; }
+  body.page .entry-content .ct-list > li > .cv-card { flex: 1 1 auto; }
+  body.page .entry-content .ct-row[hidden] { display: none; }
+
+  /* Las ediciones anteriores se enseñan dentro de su convocatoria mientras
+     las cerradas no se estén listando. Cuando sí se listan, cada una es su
+     propia fila y repetirlas sobraría. */
+  body.page .entry-content .ct[data-cerradas] .cv-ed { display: none; }
+
+  body.page .entry-content .ct-vacio { margin: 0; font-size: 15px; }
+  body.page .entry-content .ct-limpiar {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* En el móvil los filtros suben arriba como tiras de pastillas: una barra
+     lateral de 236px no cabe y un desplegable esconde lo que hay. */
+  @media (max-width: 979px) {
+    body.page .entry-content .ct { display: block; }
+    body.page .entry-content .ct-side { margin: 0 0 28px; }
+    body.page .entry-content .ct-side-in { position: static; }
+    body.page .entry-content .ct-group { margin-bottom: 16px; }
+    body.page .entry-content .ct-facets {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      /* Que la primera y la última no queden pegadas al borde al desplazar. */
+      scrollbar-width: none;
+    }
+    body.page .entry-content .ct-facets::-webkit-scrollbar { display: none; }
+    body.page .entry-content .ct-facets > li { margin: 0; flex: 0 0 auto; }
+    body.page .entry-content .ct-f {
+      width: auto;
+      border: 1px solid var(--line, rgba(10, 9, 7, 0.22));
+      padding: 8px 12px;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    body.page .entry-content .ct-f.is-on { border-color: var(--ink, #0a0907); }
+    body.page .entry-content .ct-list { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var caja = document.querySelector('[data-catalogo]');
+    if (!caja) return;
+    var filas = [].slice.call(caja.querySelectorAll('.ct-row'));
+    var cuenta = caja.querySelector('[data-count]');
+    var vacio = caja.querySelector('[data-vacio]');
+    var plural = cuenta ? cuenta.textContent.trim() : '';
+
+    // Se guarda la plantilla del recuento del render («12 convocatorias»)
+    // para reconstruirlo con otro número sin repetir los tres idiomas aquí.
+    var unidad = plural.replace(/^\d+\s*/, '');
+    var unidadUna = unidad;
+
+    var estado = { publico: '', estado: 'abiertas', anio: '' };
+
+    function pinta() {
+      var n = 0;
+      filas.forEach(function (li) {
+        var ok =
+          (!estado.publico || li.getAttribute('data-publico') === estado.publico) &&
+          (!estado.estado || li.getAttribute('data-estado') === estado.estado) &&
+          (!estado.anio || li.getAttribute('data-anio') === estado.anio);
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+
+      if (cuenta) cuenta.textContent = n + ' ' + (n === 1 ? unidadUna : unidad);
+      if (vacio) vacio.hidden = n !== 0;
+
+      // Las ediciones embebidas se ocultan solo cuando las cerradas salen
+      // como filas, para no verlas dos veces.
+      if (estado.estado === 'abiertas') caja.removeAttribute('data-cerradas');
+      else caja.setAttribute('data-cerradas', '1');
+
+      // Los recuentos se rehacen con los OTROS filtros puestos, como en una
+      // tienda: así «Anteriores (2)» no promete dos resultados cuando el
+      // público elegido no tiene ninguno. Y lo que daría cero se desactiva.
+      caja.querySelectorAll('.ct-f').forEach(function (b) {
+        var f = b.getAttribute('data-f');
+        var v = b.getAttribute('data-v');
+        var activo = estado[f] === v;
+
+        var n = 0;
+        filas.forEach(function (li) {
+          var ok = true;
+          ['publico', 'estado', 'anio'].forEach(function (k) {
+            var quiere = k === f ? v : estado[k];
+            if (quiere && li.getAttribute('data-' + k) !== quiere) ok = false;
+          });
+          if (ok) n++;
+        });
+
+        var marca = b.querySelector('b');
+        if (marca) marca.textContent = n;
+        b.classList.toggle('is-on', activo);
+        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+        // El filtro puesto nunca se desactiva, aunque dé cero: si no, no
+        // habría forma de quitarlo desde la propia barra.
+        b.disabled = n === 0 && !activo;
+      });
+
+      // La dirección refleja el filtro para poder enlazar una vista concreta
+      // (el menú apunta a #artistas, #anteriores…).
+      var h = estado.publico || (estado.estado === 'anteriores' ? 'anteriores' : '');
+      var url = location.pathname + (h ? '#' + h : '');
+      if (location.pathname + location.hash !== url) history.replaceState(null, '', url);
+    }
+
+    caja.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.ct-f') : null;
+      if (b && caja.contains(b)) {
+        estado[b.getAttribute('data-f')] = b.getAttribute('data-v');
+        // Pedir un público concreto y seguir viendo solo lo abierto esconde
+        // su historial; al elegir público se pasa a verlo todo.
+        if (b.getAttribute('data-f') === 'publico' && b.getAttribute('data-v')) {
+          estado.estado = '';
+        }
+        pinta();
+        return;
+      }
+      if (ev.target.closest && ev.target.closest('[data-limpiar]')) {
+        estado = { publico: '', estado: '', anio: '' };
+        pinta();
+      }
+    });
+
+    // Vista inicial a partir del ancla: /participa/#artistas, #anteriores…
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'anteriores' || h === 'archivo') estado.estado = 'anteriores';
+    else if (h && caja.querySelector('.ct-f[data-f="publico"][data-v="' + h + '"]')) {
+      estado.publico = h;
+      estado.estado = '';
+    }
+    pinta();
+  })();
+</script>

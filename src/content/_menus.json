@@ -276,7 +276,7 @@
    "object_id": "97100"
   },
   {
-   "title": "All the ways to take part",
+   "title": "All open calls",
    "url": "/en/participa/",
    "order": 1,
    "parent_id": 97100,
@@ -288,7 +288,7 @@
   },
   {
    "title": "Artists",
-   "url": "/en/participa/artistas/",
+   "url": "/en/participa/#artistas",
    "order": 2,
    "parent_id": 97100,
    "item_id": 97102,
@@ -321,7 +321,7 @@
   },
   {
    "title": "Venues, festivals and institutions",
-   "url": "/en/participa/salas/",
+   "url": "/en/participa/#salas",
    "order": 5,
    "parent_id": 97100,
    "item_id": 97105,
@@ -332,7 +332,7 @@
   },
   {
    "title": "Hórreos and spaces",
-   "url": "/en/participa/espacios/",
+   "url": "/en/participa/#espacios",
    "order": 6,
    "parent_id": 97100,
    "item_id": 97106,
@@ -343,7 +343,7 @@
   },
   {
    "title": "Working at ADAR",
-   "url": "/en/participa/equipo/",
+   "url": "/en/participa/#equipo",
    "order": 7,
    "parent_id": 97100,
    "item_id": 97107,
@@ -354,7 +354,7 @@
   },
   {
    "title": "Past open calls",
-   "url": "/en/participa/#archivo",
+   "url": "/en/participa/#anteriores",
    "order": 8,
    "parent_id": 97100,
    "item_id": 97108,
@@ -641,7 +641,7 @@
    "object_id": "97200"
   },
   {
-   "title": "Toles formes de participar",
+   "title": "Toles convocatories",
    "url": "/ast/participa/",
    "order": 1,
    "parent_id": 97200,
@@ -653,7 +653,7 @@
   },
   {
    "title": "Artistes",
-   "url": "/ast/participa/artistas/",
+   "url": "/ast/participa/#artistas",
    "order": 2,
    "parent_id": 97200,
    "item_id": 97202,
@@ -686,7 +686,7 @@
   },
   {
    "title": "Sales, festivales ya instituciones",
-   "url": "/ast/participa/salas/",
+   "url": "/ast/participa/#salas",
    "order": 5,
    "parent_id": 97200,
    "item_id": 97205,
@@ -697,7 +697,7 @@
   },
   {
    "title": "Hórreos y espacios",
-   "url": "/ast/participa/espacios/",
+   "url": "/ast/participa/#espacios",
    "order": 6,
    "parent_id": 97200,
    "item_id": 97206,
@@ -708,7 +708,7 @@
   },
   {
    "title": "Trabayar n’ADAR",
-   "url": "/ast/participa/equipo/",
+   "url": "/ast/participa/#equipo",
    "order": 7,
    "parent_id": 97200,
    "item_id": 97207,
@@ -719,7 +719,7 @@
   },
   {
    "title": "Convocatories anteriores",
-   "url": "/ast/participa/#archivo",
+   "url": "/ast/participa/#anteriores",
    "order": 8,
    "parent_id": 97200,
    "item_id": 97208,
@@ -1006,7 +1006,7 @@
    "object_id": "97000"
   },
   {
-   "title": "Todas las formas de participar",
+   "title": "Todas las convocatorias",
    "url": "/es/participa/",
    "order": 1,
    "parent_id": 97000,
@@ -1018,7 +1018,7 @@
   },
   {
    "title": "Artistas",
-   "url": "/es/participa/artistas/",
+   "url": "/es/participa/#artistas",
    "order": 2,
    "parent_id": 97000,
    "item_id": 97002,
@@ -1051,7 +1051,7 @@
   },
   {
    "title": "Salas, festivales e instituciones",
-   "url": "/es/participa/salas/",
+   "url": "/es/participa/#salas",
    "order": 5,
    "parent_id": 97000,
    "item_id": 97005,
@@ -1062,7 +1062,7 @@
   },
   {
    "title": "Hórreos y espacios",
-   "url": "/es/participa/espacios/",
+   "url": "/es/participa/#espacios",
    "order": 6,
    "parent_id": 97000,
    "item_id": 97006,
@@ -1073,7 +1073,7 @@
   },
   {
    "title": "Trabajar en ADAR",
-   "url": "/es/participa/equipo/",
+   "url": "/es/participa/#equipo",
    "order": 7,
    "parent_id": 97000,
    "item_id": 97007,
@@ -1084,7 +1084,7 @@
   },
   {
    "title": "Convocatorias anteriores",
-   "url": "/es/participa/#archivo",
+   "url": "/es/participa/#anteriores",
    "order": 8,
    "parent_id": 97000,
    "item_id": 97008,
