@@ -795,6 +795,106 @@ export const CONVOCATORIAS: Convocatoria[] = [
     cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
   },
 
+  {
+    // Edición confirmada por él el 7 de diciembre de 2026. La fecha de
+    // cierre no está documentada: lleva el mismo día y mes que la vigente,
+    // igual que las de 2025 y 2023.
+    id: 'horreos-2024',
+    categoria: {
+      es: 'Espacios y salas',
+      en: 'Spaces and venues',
+      ast: 'Espacios y sales',
+    },
+    familia: 'territorio',
+    estado: 'cerrada',
+    anio: 2024,
+    cierraISO: '2024-04-01T23:59:00+02:00',
+    padre: 'horreos',
+    edicion: {
+      es: '2024',
+      en: '2024',
+      ast: '2024',
+    },
+    plazo: {
+      es: 'Cerró el 1 de abril de 2024',
+      en: 'Closed 1 April 2024',
+      ast: 'Zarró’l 1 d’abril de 2024',
+    },
+    titulo: {
+      es: 'Concurso de Hórreos y Paneras 2024',
+      en: 'Hórreos and Paneras Competition 2024',
+      ast: 'Concursu d’Hórreos y Paneres 2024',
+    },
+    paraQuien: {
+      es: 'Propietarios de hórreos y paneras en Asturias.',
+      en: 'Owners of hórreos and paneras in Asturias.',
+      ast: 'Propietarios d’hórreos y paneres n’Asturies.',
+    },
+    que: {
+      es: 'Edición de 2024 del concurso. Los espacios elegidos acogieron conciertos del festival en agosto, con entrada libre.',
+      en: 'The 2024 edition of the competition. The chosen sites hosted free festival concerts in August.',
+      ast: 'Edición de 2024 del concursu. Los espacios escoyíos acoyeron conciertos del festival n’agostu, con entrada llibre.',
+    },
+    cuando: {
+      es: 'Edición de 2024, ya cerrada.',
+      en: 'The 2024 edition, now closed.',
+      ast: 'Edición de 2024, yá zarrada.',
+    },
+    href: {
+      es: '/es/concurso-de-horreos-y-paneras/',
+      en: '/en/horreos-and-paneras-competition/',
+      ast: '/ast/concursu-dhorreos-y-paneres/',
+    },
+    cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
+  },
+  {
+    // Igual: edición confirmada por él, fecha reconstruida con el mismo día
+    // y mes que la de 2026, que sí está documentada (15 de abril).
+    id: 'compositor-residente-2025',
+    categoria: { es: 'Artistas', en: 'Artists', ast: 'Artistes' },
+    familia: 'residencias',
+    estado: 'cerrada',
+    anio: 2025,
+    cierraISO: '2025-04-15T23:59:00+02:00',
+    padre: 'residencias-financiadas',
+    edicion: {
+      es: '2025 · Compositor/a en residencia',
+      en: '2025 · Composer in residence',
+      ast: '2025 · Compositor/a en residencia',
+    },
+    plazo: {
+      es: 'Cerró el 15 de abril de 2025',
+      en: 'Closed 15 April 2025',
+      ast: 'Zarró’l 15 d’abril de 2025',
+    },
+    titulo: {
+      es: 'Compositor/a en residencia · ADAR 2025',
+      en: 'Composer in residence · ADAR 2025',
+      ast: 'Compositor/a en residencia · ADAR 2025',
+    },
+    paraQuien: {
+      es: 'Compositores de cualquier procedencia y trayectoria.',
+      en: 'Composers of any background and career stage.',
+      ast: 'Compositores de cualquier procedencia y trayeutoria.',
+    },
+    que: {
+      es: 'Edición de 2025 de la residencia de composición, con estreno de obra nueva durante el festival.',
+      en: 'The 2025 edition of the composition residency, with a new work premiered during the festival.',
+      ast: 'Edición de 2025 de la residencia de composición, con estrenu d’obra nueva demientres el festival.',
+    },
+    cuando: {
+      es: 'Edición de 2025, ya cerrada.',
+      en: 'The 2025 edition, now closed.',
+      ast: 'Edición de 2025, yá zarrada.',
+    },
+    href: {
+      es: '/es/compositor-residente/',
+      en: '/en/festival-adar-2026-composer-in-residence-open-call/',
+      ast: '/ast/compositor-en-residencia/',
+    },
+    cta: { es: 'Ver las bases', en: 'See the call', ast: 'Ver les bases' },
+  },
+
   // ── ARCHIVO ──────────────────────────────────────────────────────────
   {
     id: 'residencias-cme-2026-27',

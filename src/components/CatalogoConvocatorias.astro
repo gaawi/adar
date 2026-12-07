@@ -172,7 +172,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
         <p class="ct-group-h">{COPY.estado}</p>
         <ul class="ct-facets">
           <li>
-            <button type="button" class="ct-f is-on" data-f="estado" data-v="abiertas">
+            <button type="button" class="ct-f" data-f="estado" data-v="abiertas">
               <span class="ct-dot ct-dot-ok" aria-hidden="true"></span>
               <span>{COPY.abiertas}</span><b>{abiertasN}</b>
             </button>
@@ -184,7 +184,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
             </button>
           </li>
           <li>
-            <button type="button" class="ct-f" data-f="estado" data-v="">
+            <button type="button" class="ct-f is-on" data-f="estado" data-v="">
               <span>{COPY.todo}</span><b>{filas.length}</b>
             </button>
           </li>
@@ -215,7 +215,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
 
   <!-- ── Resultados ──────────────────────────────────────────────────── -->
   <div class="ct-main">
-    <p class="ct-count" data-count aria-live="polite">{COPY.nResultados(abiertasN)}</p>
+    <p class="ct-count" data-count aria-live="polite">{COPY.nResultados(filas.length)}</p>
 
     <ul class="ct-list" data-lista>
       {filas.map(({ c, pub, plazo, fecha, pasado, urge, pasadas }) => (
@@ -649,7 +649,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     var unidad = plural.replace(/^\d+\s*/, '');
     var unidadUna = unidad;
 
-    var estado = { publico: '', estado: 'abiertas', anio: '' };
+    var estado = { publico: '', estado: '', anio: '' };
 
     function pinta() {
       var n = 0;
