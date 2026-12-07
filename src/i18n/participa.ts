@@ -23,7 +23,7 @@ export const PARTICIPA = {
     notaH: '¿Tu propuesta no encaja en ninguna?',
     notaP1: 'Si lo que quieres es proponer un concierto o un programa y no hay convocatoria abierta que te encaje, puedes escribirnos igualmente al buzón general.',
     notaP2: 'Está abierto todo el año y es gratuito. Lo leemos todo, pero somos pocos y llegan muchas: no podemos garantizar una respuesta individual ni los plazos de las convocatorias. Si tu proyecto encaja en alguna de las de abajo, por ahí tiene más recorrido.',
-    notaCta: 'Cómo enviar una propuesta',
+    notaCta: 'Mandar una propuesta',
     colabH: 'Colaboraciones e intercambios',
     colabP1:
       'Este canal es para instituciones culturales, festivales, salas, agencias, patrocinadores y coproducciones.',
@@ -81,7 +81,7 @@ export const PARTICIPA = {
     notaH: 'Does your proposal fit none of these?',
     notaP1: 'If you want to propose a concert or a programme and no open call fits, you can still write to our general inbox.',
     notaP2: 'It is open all year and free. We read everything, but there are few of us and a great many arrive: we cannot promise an individual reply or the timescales of the open calls. If your project fits one of the calls below, that route will take it further.',
-    notaCta: 'How to submit a proposal',
+    notaCta: 'Send a proposal',
     colabH: 'Partnerships and exchanges',
     colabP1:
       'This channel is for cultural institutions, festivals, venues, agencies, sponsors and co-productions.',
@@ -139,7 +139,7 @@ export const PARTICIPA = {
     notaH: '¿La to propuesta nun encaxa en nenguna?',
     notaP1: 'Si lo que quies ye proponer un conciertu o un programa y nun hai convocatoria abierta que t’encaxe, puedes escribimos igualmente al buzón xeneral.',
     notaP2: 'Ta abiertu tol añu y ye de baldre. Lleémoslo too, pero somos pocos y lleguen munches: nun podemos garantizar una rempuesta individual nin los plazos de les convocatories. Si’l to proyeutu encaxa en dalguna de les d’abaxo, per ehí tien más recorríu.',
-    notaCta: 'Cómo unviar una propuesta',
+    notaCta: 'Unviar una propuesta',
     colabH: 'Collaboraciones ya intercambios',
     colabP1:
       'Esti canal ye pa instituciones culturales, festivales, sales, axencies, patrocinadores y coproducciones.',

@@ -7,7 +7,6 @@
 // página es estática, no hay peticiones ni recarga. Sin JS se ven las doce,
 // que es un resultado razonable.
 import type { Lang } from '../i18n/strings.ts';
-import IconoFamilia from './IconoFamilia.astro';
 import {
   CONVOCATORIAS,
   PUBLICOS,
@@ -80,6 +79,19 @@ const COPY = {
 // no tiene fecha, y al final lo cerrado, de lo más reciente hacia atrás.
 const PESO: Record<Estado, number> = { abierta: 0, permanente: 1, proxima: 2, cerrada: 3 };
 
+// Meses abreviados a mano y no con Intl: el asturiano no es una configuración
+// regional que el entorno tenga por qué conocer.
+const MESES: Record<Lang, string[]> = {
+  es: ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'],
+  en: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
+  ast: ['XIN', 'FEB', 'MAR', 'ABR', 'MAY', 'XUN', 'XNT', 'AGO', 'SET', 'OCH', 'PAY', 'AVI'],
+};
+
+function fechaCorta(iso: string, l: Lang): string {
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MESES[l][d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
 function clave(c: (typeof CONVOCATORIAS)[number]): [number, number] {
   const t = c.cierraISO ? new Date(c.cierraISO).getTime() : null;
   if (c.estado === 'cerrada') return [2, t ? -t : 0];
@@ -102,8 +114,10 @@ const filas = [...CONVOCATORIAS]
     return {
       c,
       pub: publicoDeFamilia(c.familia),
-      // El plazo corto; si no lo hay, la frase larga sirve de respaldo.
+      // El calendario: fecha corta cuando la hay; si no, el texto de plazo.
+      fecha: c.cierraISO ? fechaCorta(c.cierraISO, lang) : null,
       plazo: c.plazo?.[lang] ?? c.cuando[lang],
+      pasado: c.estado === 'cerrada',
       // La cuenta atrás solo cuando aprieta: un año por delante no es urgente.
       urge: dias !== null && dias >= 0 && dias <= 45 ? COPY.dias(dias) : null,
       pasadas: ediciones(c.id),
@@ -147,7 +161,6 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
           {porPublico.map(({ p, n }) => (
             <li>
               <button type="button" class="ct-f" data-f="publico" data-v={p.slug}>
-                <IconoFamilia familia={p.icono} size={16} />
                 <span>{p.titulo[lang]}</span><b>{n}</b>
               </button>
             </li>
@@ -205,7 +218,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     <p class="ct-count" data-count aria-live="polite">{COPY.nResultados(abiertasN)}</p>
 
     <ul class="ct-list" data-lista>
-      {filas.map(({ c, pub, plazo, urge, pasadas }) => (
+      {filas.map(({ c, pub, plazo, fecha, pasado, urge, pasadas }) => (
         <li
           class="ct-row"
           data-publico={pub?.slug ?? ''}
@@ -216,24 +229,42 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
               buscador del navegador encuentra dentro y funciona sin JS. */}
           <details class={`ct-d cv-${c.estado}`}>
             <summary class="ct-sum">
-              <span class="ct-sum-ic"><IconoFamilia familia={c.familia} size={19} /></span>
               <span class="ct-sum-t">
-                {c.pildora && <span class="ct-pill">{c.pildora[lang]}</span>}
                 <b>{c.titulo[lang]}</b>
                 <i>{c.paraQuien[lang]}</i>
+                {c.financiadores && (
+                  <span class="ct-sum-logos">
+                    {c.financiadores.map((f) => (
+                      <img src={f.src} alt={f.alt} title={f.alt} loading="lazy" />
+                    ))}
+                  </span>
+                )}
               </span>
-              {c.financiadores && (
-                <span class="ct-sum-logos">
-                  {c.financiadores.map((f) => (
-                    <img src={f.src} alt={f.alt} title={f.alt} loading="lazy" />
-                  ))}
-                </span>
-              )}
-              <span class="ct-sum-plazo">
-                <em>{CORTO[c.estado][lang]}</em>
-                <b>{plazo}</b>
+
+              <span class="ct-sum-cat">
+                {c.categoria && <span class="ct-pill">{c.categoria[lang]}</span>}
+              </span>
+
+              {/* El color ya dice si está abierta o pasada, así que sobra
+                  escribirlo: verde si la fecha está por delante, rojo si
+                  quedó atrás. */}
+              <span class={`ct-cal${fecha ? (pasado ? ' es-pasado' : ' es-abierto') : ' es-sin'}`}>
+                {fecha ? (
+                  <>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"
+                      fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M3 10h18M8 3v4M16 3v4" />
+                    </svg>
+                    <b>{fecha}</b>
+                  </>
+                ) : (
+                  <b>{plazo}</b>
+                )}
                 {urge && <u>{urge}</u>}
               </span>
+
               <span class="ct-sum-x" aria-hidden="true"></span>
             </summary>
 
@@ -398,10 +429,10 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   /* ── La fila cerrada ──────────────────────────────────────────────── */
   body.page .entry-content .ct-sum {
     display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) auto auto 20px;
+    grid-template-columns: minmax(0, 1fr) 11rem 11.5rem 20px;
     align-items: center;
-    gap: 0 16px;
-    padding: 16px 4px;
+    gap: 0 20px;
+    padding: 17px 4px;
     cursor: pointer;
     list-style: none;
   }
@@ -411,25 +442,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   body.page .entry-content .ct-d[open] > .ct-sum { background: rgba(10, 9, 7, 0.03); }
   body.page .entry-content .ct-sum:focus-visible { outline: 2px solid #9a5b12; outline-offset: -2px; }
 
-  body.page .entry-content .ct-sum-ic { color: var(--muted); }
-  body.page .entry-content .ct-d.cv-permanente > .ct-sum .ct-sum-ic,
-  body.page .entry-content .ct-d.cv-abierta > .ct-sum .ct-sum-ic { color: #1d6b3f; }
-  body.page .entry-content .ct-d.cv-proxima > .ct-sum .ct-sum-ic { color: #9a5b12; }
-
   body.page .entry-content .ct-sum-t { min-width: 0; }
-  /* La píldora separa de un vistazo una oferta de trabajo de una
-     convocatoria artística, que es lo que espera quien llega aquí. */
-  body.page .entry-content .ct-pill {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    background: var(--ink, #0a0907);
-    color: #fff;
-    padding: 3px 8px;
-    margin: 0 0 6px;
-  }
   body.page .entry-content .ct-sum-t b {
     display: block;
     font-family: var(--font-voz);
@@ -447,42 +460,61 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     margin-top: 3px;
   }
 
-  body.page .entry-content .ct-sum-logos { display: flex; align-items: center; gap: 10px; }
-  body.page .entry-content .ct-sum-logos img { height: 22px; width: auto; display: block; }
-
-  /* El plazo, que es lo que se viene a mirar: alineado y siempre en el
-     mismo sitio para poder recorrer la columna con la vista. */
-  body.page .entry-content .ct-sum-plazo {
-    text-align: right;
-    min-width: 11rem;
+  /* Columna del medio: de qué va, sin tener que leer el título. */
+  body.page .entry-content .ct-pill {
+    display: inline-block;
     font-family: var(--font-mono);
-  }
-  body.page .entry-content .ct-sum-plazo em {
-    display: block;
-    font-style: normal;
     font-size: 10px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--muted);
-  }
-  body.page .entry-content .ct-d.cv-permanente > .ct-sum .ct-sum-plazo em,
-  body.page .entry-content .ct-d.cv-abierta > .ct-sum .ct-sum-plazo em { color: #1d6b3f; }
-  body.page .entry-content .ct-d.cv-proxima > .ct-sum .ct-sum-plazo em { color: #9a5b12; }
-  body.page .entry-content .ct-sum-plazo b {
-    display: block;
-    font-weight: 400;
-    font-size: 13.5px;
-    line-height: 1.35;
+    line-height: 1.3;
+    border: 1px solid var(--line, rgba(10, 9, 7, 0.3));
     color: var(--ink, #0a0907);
-    margin-top: 2px;
+    padding: 5px 10px;
   }
-  body.page .entry-content .ct-d.cv-cerrada > .ct-sum .ct-sum-plazo b { color: var(--muted); }
-  body.page .entry-content .ct-sum-plazo u {
-    display: block;
-    text-decoration: none;
-    font-size: 12px;
+
+  body.page .entry-content .ct-sum-logos { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+  body.page .entry-content .ct-sum-logos img { height: 20px; width: auto; display: block; }
+
+  /* El calendario. El color es el estado: verde si queda por delante, rojo
+     si ya pasó. Por eso no hace falta escribir «abierta» ni «cerrada». */
+  body.page .entry-content .ct-cal {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1;
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: 999px;
+  }
+  body.page .entry-content .ct-cal b { font-weight: 500; letter-spacing: 0.04em; }
+  body.page .entry-content .ct-cal.es-abierto {
+    color: #15603a;
+    border-color: rgba(29, 107, 63, 0.4);
+    background: rgba(29, 107, 63, 0.09);
+  }
+  body.page .entry-content .ct-cal.es-pasado {
     color: #a32015;
-    margin-top: 2px;
+    border-color: rgba(163, 32, 21, 0.35);
+    background: rgba(163, 32, 21, 0.07);
+  }
+  body.page .entry-content .ct-cal.es-sin {
+    color: var(--muted);
+    border-color: var(--line, rgba(10, 9, 7, 0.22));
+    background: none;
+    border-radius: 0;
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  body.page .entry-content .ct-cal u {
+    flex-basis: 100%;
+    text-decoration: none;
+    font-size: 11px;
+    opacity: 0.85;
   }
 
   /* La cruz gira al abrir: un «+» que se convierte en «×». */
@@ -591,23 +623,14 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     }
     body.page .entry-content .ct-f.is-on { border-color: var(--ink, #0a0907); }
     body.page .entry-content .ct-sum {
-      grid-template-columns: 24px minmax(0, 1fr) 20px;
+      grid-template-columns: minmax(0, 1fr) 20px;
       gap: 0 12px;
       padding: 15px 2px;
     }
-    /* El plazo baja bajo el título, alineado con él, y los logos con él. */
-    body.page .entry-content .ct-sum-plazo {
-      grid-column: 2;
-      text-align: left;
-      min-width: 0;
-      margin-top: 9px;
-    }
-    body.page .entry-content .ct-sum-logos {
-      grid-column: 2;
-      margin-top: 11px;
-    }
-    body.page .entry-content .ct-sum-x { grid-row: 1; grid-column: 3; align-self: start; margin-top: 5px; }
-    body.page .entry-content .ct-body { padding: 2px 2px 22px 36px; }
+    body.page .entry-content .ct-sum-cat { grid-column: 1; margin-top: 10px; }
+    body.page .entry-content .ct-cal { grid-column: 1; margin-top: 9px; }
+    body.page .entry-content .ct-sum-x { grid-row: 1; grid-column: 2; align-self: start; margin-top: 5px; }
+    body.page .entry-content .ct-body { padding: 2px 2px 22px 2px; }
     body.page .entry-content .ct-fin-logos img { height: 32px; }
   }
 </style>

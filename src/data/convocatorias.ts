@@ -251,11 +251,11 @@ export interface Convocatoria {
    */
   plazo?: Record<Lang, string>;
   /**
-   * Rótulo destacado sobre el título. Se usa para que una oferta de trabajo
-   * no se confunda con una convocatoria artística, que es lo que espera
-   * quien llega a esta página.
+   * La categoría, en su columna de la lista. Dice de un vistazo a qué va
+   * cada convocatoria sin tener que leer el título: una oferta de trabajo
+   * no se confunde con una convocatoria artística.
    */
-  pildora?: Record<Lang, string>;
+  categoria?: Record<Lang, string>;
   /**
    * Quién la financia. Solo las que llevan dinero de fuera: el emblema de la
    * Unión Europea en una convocatoria suya no es decoración, es condición
@@ -268,6 +268,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   // ── ABIERTAS TODO EL AÑO ─────────────────────────────────────────────
   {
     id: 'residencias-cofinanciadas',
+    categoria: {
+      es: 'Artistas',
+      en: 'Artists',
+      ast: 'Artistes',
+    },
     plazo: {
       es: '15 de abril de 2027',
       en: '15 April 2027',
@@ -312,6 +317,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   // ── PRÓXIMAS ─────────────────────────────────────────────────────────
   {
     id: 'adar-next',
+    categoria: {
+      es: 'Propuestas artísticas',
+      en: 'Artistic proposals',
+      ast: 'Propuestes artístiques',
+    },
     plazo: {
       es: 'Cierra el 1 de marzo de 2027',
       en: 'Closes 1 March 2027',
@@ -346,6 +356,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'residencias-financiadas',
+    categoria: {
+      es: 'Artistas',
+      en: 'Artists',
+      ast: 'Artistes',
+    },
     plazo: {
       es: 'Sin convocatoria abierta',
       en: 'No open call',
@@ -382,6 +397,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'horreos',
+    categoria: {
+      es: 'Espacios y salas',
+      en: 'Spaces and venues',
+      ast: 'Espacios y sales',
+    },
     plazo: {
       es: '1 de abril de 2027',
       en: '1 April 2027',
@@ -420,7 +440,7 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-sonido',
-    pildora: {
+    categoria: {
       es: 'Oferta de trabajo',
       en: 'Job opening',
       ast: 'Oferta de trabayu',
@@ -470,7 +490,7 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-video',
-    pildora: {
+    categoria: {
       es: 'Oferta de trabajo',
       en: 'Job opening',
       ast: 'Oferta de trabayu',
@@ -520,7 +540,7 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-produccion',
-    pildora: {
+    categoria: {
       es: 'Oferta de trabajo',
       en: 'Job opening',
       ast: 'Oferta de trabayu',
@@ -570,7 +590,7 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-desarrollo',
-    pildora: {
+    categoria: {
       es: 'Oferta de trabajo',
       en: 'Job opening',
       ast: 'Oferta de trabayu',
@@ -621,6 +641,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
 
   {
     id: 'horreos-2026',
+    categoria: {
+      es: 'Espacios y salas',
+      en: 'Spaces and venues',
+      ast: 'Espacios y sales',
+    },
     cierraISO: '2026-07-25T23:59:00+02:00',
     familia: 'territorio',
     estado: 'cerrada',
@@ -671,6 +696,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
     // de 2026, para que el archivo quede completo y ordenado por año. Si
     // aparece la fecha real, se cambia aquí y ya está.
     id: 'horreos-2025',
+    categoria: {
+      es: 'Espacios y salas',
+      en: 'Spaces and venues',
+      ast: 'Espacios y sales',
+    },
     familia: 'territorio',
     estado: 'cerrada',
     anio: 2025,
@@ -717,6 +747,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
     // La primera edición, según la propia página del concurso. Misma nota
     // que la de 2025 sobre la fecha.
     id: 'horreos-2023',
+    categoria: {
+      es: 'Espacios y salas',
+      en: 'Spaces and venues',
+      ast: 'Espacios y sales',
+    },
     familia: 'territorio',
     estado: 'cerrada',
     anio: 2023,
@@ -763,6 +798,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   // ── ARCHIVO ──────────────────────────────────────────────────────────
   {
     id: 'residencias-cme-2026-27',
+    categoria: {
+      es: 'Artistas',
+      en: 'Artists',
+      ast: 'Artistes',
+    },
     cierraISO: '2026-09-28T23:59:00+02:00',
     financiadores: [
       {
@@ -813,6 +853,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'compositor-residente-2026',
+    categoria: {
+      es: 'Artistas',
+      en: 'Artists',
+      ast: 'Artistes',
+    },
     cierraISO: '2026-04-15T23:59:00+02:00',
     plazo: {
       es: 'Cerró el 15 de abril de 2026',
