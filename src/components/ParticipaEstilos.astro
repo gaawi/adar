@@ -15,6 +15,29 @@
     color: var(--muted);
     max-width: 44rem;
   }
+  body.page .entry-content .pt-doc .pt-buzon {
+    border: 1px solid var(--line, rgba(10, 9, 7, 0.22));
+    border-left: 3px solid #9a5b12;
+    background: rgba(154, 91, 18, 0.04);
+    padding: 20px 24px 22px;
+    max-width: 46rem;
+  }
+  body.page .entry-content .pt-doc .pt-buzon-h {
+    font-family: var(--font-voz);
+    font-weight: var(--peso-titulo, 700);
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0 0 10px;
+  }
+  body.page .entry-content .pt-doc .pt-buzon p { margin: 0 0 9px; font-size: 14.5px; line-height: 1.55; }
+  body.page .entry-content .pt-doc .pt-buzon p:last-child { margin-bottom: 0; }
+  body.page .entry-content .pt-doc .pt-buzon-cta { margin-top: 13px !important; font-size: 14px; }
+  body.page .entry-content .pt-doc .pt-buzon-cta a {
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+  }
+
   /* El tema heredado mete 64px de relleno a cada <section> dentro de un <div>
      del contenido. Aquí las secciones ya traen el suyo. */
   body.page .entry-content > div > .pt-doc > section { padding: 0; }

@@ -321,7 +321,7 @@
   },
   {
    "title": "Venues, festivals and institutions",
-   "url": "/en/participa/#salas",
+   "url": "/en/participa/#colaboraciones",
    "order": 5,
    "parent_id": 97100,
    "item_id": 97105,
@@ -342,7 +342,7 @@
    "object_id": "97106"
   },
   {
-   "title": "Working at ADAR",
+   "title": "Job openings",
    "url": "/en/participa/#equipo",
    "order": 7,
    "parent_id": 97100,
@@ -686,7 +686,7 @@
   },
   {
    "title": "Sales, festivales ya instituciones",
-   "url": "/ast/participa/#salas",
+   "url": "/ast/participa/#colaboraciones",
    "order": 5,
    "parent_id": 97200,
    "item_id": 97205,
@@ -707,7 +707,7 @@
    "object_id": "97206"
   },
   {
-   "title": "Trabayar n’ADAR",
+   "title": "Ofertes de trabayu",
    "url": "/ast/participa/#equipo",
    "order": 7,
    "parent_id": 97200,
@@ -1051,7 +1051,7 @@
   },
   {
    "title": "Salas, festivales e instituciones",
-   "url": "/es/participa/#salas",
+   "url": "/es/participa/#colaboraciones",
    "order": 5,
    "parent_id": 97000,
    "item_id": 97005,
@@ -1072,7 +1072,7 @@
    "object_id": "97006"
   },
   {
-   "title": "Trabajar en ADAR",
+   "title": "Ofertas de trabajo",
    "url": "/es/participa/#equipo",
    "order": 7,
    "parent_id": 97000,

@@ -26,7 +26,7 @@
     },
     {
       "source": "/es/participa/salas/",
-      "destination": "/es/participa/#salas",
+      "destination": "/es/participa/#colaboraciones",
       "permanent": false
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "source": "/en/participa/salas/",
-      "destination": "/en/participa/#salas",
+      "destination": "/en/participa/#colaboraciones",
       "permanent": false
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "source": "/ast/participa/salas/",
-      "destination": "/ast/participa/#salas",
+      "destination": "/ast/participa/#colaboraciones",
       "permanent": false
     },
     {

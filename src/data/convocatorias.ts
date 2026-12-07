@@ -93,9 +93,9 @@ export const FAMILIAS: {
   {
     id: 'equipo',
     titulo: {
-      es: 'Trabajar en ADAR',
-      en: 'Working at ADAR',
-      ast: 'Trabayar n’ADAR',
+      es: 'Ofertas de trabajo',
+      en: 'Job openings',
+      ast: 'Ofertes de trabayu',
     },
     sub: {
       es: 'Buscamos cuatro perfiles para contratar por proyecto. Sobre todo gente que venga de la música clásica.',
@@ -183,7 +183,7 @@ export const PUBLICOS: {
     slug: 'equipo',
     icono: 'equipo',
     familias: ['equipo'],
-    titulo: { es: 'Trabajar en ADAR', en: 'Working at ADAR', ast: 'Trabayar n’ADAR' },
+    titulo: { es: 'Ofertas de trabajo', en: 'Job openings', ast: 'Ofertes de trabayu' },
     quien: {
       es: 'Sonido, vídeo, producción, booking, desarrollo y comunicación.',
       en: 'Sound, video, production, booking, development and communication.',
@@ -213,7 +213,11 @@ export interface Convocatoria {
   estado: Estado;
   /** Año o edición, para ordenar el archivo. */
   anio?: number;
-  /** Fecha de cierre en ISO, solo si `estado` es 'abierta'. */
+  /**
+   * Fecha de cierre en ISO. También en las cerradas: es lo que ordena el
+   * archivo por fecha y lo que deja ver de un vistazo cuándo se cerró cada
+   * edición.
+   */
   cierraISO?: string;
   destacada?: boolean;
   titulo: Record<Lang, string>;
@@ -247,6 +251,12 @@ export interface Convocatoria {
    */
   plazo?: Record<Lang, string>;
   /**
+   * Rótulo destacado sobre el título. Se usa para que una oferta de trabajo
+   * no se confunda con una convocatoria artística, que es lo que espera
+   * quien llega a esta página.
+   */
+  pildora?: Record<Lang, string>;
+  /**
    * Quién la financia. Solo las que llevan dinero de fuera: el emblema de la
    * Unión Europea en una convocatoria suya no es decoración, es condición
    * del convenio.
@@ -257,56 +267,16 @@ export interface Convocatoria {
 export const CONVOCATORIAS: Convocatoria[] = [
   // ── ABIERTAS TODO EL AÑO ─────────────────────────────────────────────
   {
-    id: 'propuestas-artisticas',
-    plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
-    },
-    familia: 'programacion',
-    estado: 'permanente',
-    destacada: true,
-    titulo: {
-      es: 'Propuestas artísticas',
-      en: 'Artistic proposals',
-      ast: 'Propuestes artístiques',
-    },
-    paraQuien: {
-      es: 'Músicos, ensembles, mánagers y agencias.',
-      en: 'Musicians, ensembles, managers and agencies.',
-      ast: 'Músicos, ensembles, mánagers y axencies.',
-    },
-    que: {
-      es: 'La vía general para proponer un programa o un grupo al festival. Gratuita y sin plazo. Se manda por correo con un asunto concreto, para que no se pierda entre lo demás.',
-      en: 'The general route for proposing a programme or an ensemble to the festival. Free, no deadline. Sent by email with a set subject line so it does not get lost.',
-      ast: 'La vía xeneral pa proponer un programa o un grupu al festival. De baldre y ensin plazu. Mándase per corréu con un asuntu concretu, pa que nun se pierda ente lo demás.',
-    },
-    cuando: {
-      es: 'Abierta todo el año.',
-      en: 'Open all year round.',
-      ast: 'Abierta tol añu.',
-    },
-    href: {
-      es: '/es/propuestas-artisticas/',
-      en: '/en/submit-a-proposal/',
-      ast: '/ast/propuestes-artistiques/',
-    },
-    cta: {
-      es: 'Cómo enviar una propuesta',
-      en: 'How to submit a proposal',
-      ast: 'Cómo unviar una propuesta',
-    },
-  },
-  {
     id: 'residencias-cofinanciadas',
     plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
+      es: '15 de abril de 2027',
+      en: '15 April 2027',
+      ast: '15 d’abril de 2027',
     },
     familia: 'residencias',
-    estado: 'permanente',
+    estado: 'abierta',
     destacada: true,
+    cierraISO: '2027-04-15T23:59:00+02:00',
     titulo: {
       es: 'Residencias cofinanciadas',
       en: 'Co-funded residencies',
@@ -338,60 +308,19 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Ver condiciones',
     },
   },
-  {
-    id: 'colaboraciones',
-    plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
-    },
-    familia: 'colaboracion',
-    estado: 'permanente',
-    titulo: {
-      es: 'Colaboraciones e intercambios',
-      en: 'Partnerships and exchanges',
-      ast: 'Collaboraciones ya intercambios',
-    },
-    paraQuien: {
-      es: 'Festivales, salas, instituciones, agencias y patrocinadores.',
-      en: 'Festivals, venues, institutions, agencies and sponsors.',
-      ast: 'Festivales, sales, instituciones, axencies y patrocinadores.',
-    },
-    que: {
-      es: 'Intercambio entre festivales, coproducciones, residencias compartidas y patrocinio. El formato que mejor nos funciona y casi nadie propone: un grupo viene a tocar aquí y músicos del festival tocan en tu programación.',
-      en: 'Exchange between festivals, co-productions, shared residencies and sponsorship. The format that works best for us and almost nobody proposes: a group comes to play here and festival musicians play in your programme.',
-      ast: 'Intercambiu ente festivales, coproducciones, residencies compartíes y patrociniu. El formatu que meyor mos funciona y que casi naide propón: un grupu vien a tocar equí y músicos del festival toquen na to programación.',
-    },
-    cuando: {
-      es: 'Abierta todo el año.',
-      en: 'Open all year round.',
-      ast: 'Abierta tol añu.',
-    },
-    // Absoluto y no un ancla suelta: esta tarjeta sale también en el carril
-    // de la página de residencias, donde esa sección no existe.
-    href: {
-      es: '/es/participa/#colaboraciones',
-      en: '/en/participa/#colaboraciones',
-      ast: '/ast/participa/#colaboraciones',
-    },
-    cta: {
-      es: 'Cómo proponer una colaboración',
-      en: 'How to propose a partnership',
-      ast: 'Cómo proponer una collaboración',
-    },
-  },
 
   // ── PRÓXIMAS ─────────────────────────────────────────────────────────
   {
     id: 'adar-next',
     plazo: {
-      es: 'Se abre en diciembre de 2026',
-      en: 'Opens in December 2026',
-      ast: 'Ábrese n’avientu de 2026',
+      es: 'Cierra el 1 de marzo de 2027',
+      en: 'Closes 1 March 2027',
+      ast: 'Zarra el 1 de marzu de 2027',
     },
     familia: 'programacion',
     estado: 'proxima',
     destacada: true,
+    cierraISO: '2027-03-01T23:59:00+01:00',
     titulo: { es: 'ADAR NEXT', en: 'ADAR NEXT', ast: 'ADAR NEXT' },
     paraQuien: {
       es: 'Artistas de cualquier disciplina, nacionalidad, edad y trayectoria.',
@@ -454,16 +383,18 @@ export const CONVOCATORIAS: Convocatoria[] = [
   {
     id: 'horreos',
     plazo: {
-      es: 'Anual · fechas por anunciar',
-      en: 'Annual · dates to be announced',
-      ast: 'Añal · feches por anunciar',
+      es: '1 de abril de 2027',
+      en: '1 April 2027',
+      ast: '1 d’abril de 2027',
     },
     familia: 'territorio',
-    estado: 'proxima',
+    estado: 'abierta',
+    cierraISO: '2027-04-01T23:59:00+02:00',
+    anio: 2027,
     titulo: {
-      es: 'Concurso de Hórreos y Paneras',
-      en: 'Hórreos and Paneras Competition',
-      ast: 'Concursu d’Hórreos y Paneres',
+      es: 'Concurso de Hórreos y Paneras 2027',
+      en: 'Hórreos and Paneras Competition 2027',
+      ast: 'Concursu d’Hórreos y Paneres 2027',
     },
     paraQuien: {
       es: 'Propietarios de hórreos y paneras en Asturias.',
@@ -476,9 +407,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Cada añu escoyemos hórreos y paneres del Principáu pa celebrar nellos conciertos de baldre del festival. Cada espaciu escoyíu recibe un premiu de 300 € y apaez en tola comunicación del festival.',
     },
     cuando: {
-      es: 'Convocatoria anual. Las fechas de la próxima edición se anuncian aquí.',
-      en: 'Annual competition. The dates of the next edition are announced here.',
-      ast: 'Convocatoria añal. Les feches de la próxima edición anúnciense equí.',
+      es: 'Convocatoria anual. El plazo de esta edición termina el 1 de abril de 2027.',
+      en: 'Annual competition. This edition closes on 1 April 2027.',
+      ast: 'Convocatoria añal. El plazu d’esta edición acaba’l 1 d’abril de 2027.',
     },
     href: {
       es: '/es/concurso-de-horreos-y-paneras/',
@@ -489,17 +420,23 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-sonido',
+    pildora: {
+      es: 'Oferta de trabajo',
+      en: 'Job opening',
+      ast: 'Oferta de trabayu',
+    },
     plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
+      es: '1 de marzo de 2027',
+      en: '1 March 2027',
+      ast: '1 de marzu de 2027',
     },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
     // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
     // retribución y la duración, y sale sola en la portada con cuenta atrás.
-    estado: 'permanente',
+    estado: 'abierta',
+    cierraISO: '2027-03-01T23:59:00+01:00',
     titulo: {
       es: 'Sonido y grabación',
       en: 'Sound and recording',
@@ -516,9 +453,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Refuerzu discretu y grabación multipista n’hórreos, ilesies y palacios, espacios con acústica propia que nun se traten como una sala. Y la mezcla darréu. Ye’l perfil más específicu: hai munchu téunicu de direutu y pocu que sepa grabar un cuartetu de cuerda nuna ilesia.',
     },
     cuando: {
-      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
-      en: 'Open all year round. Contracts are temporary and project-based.',
-      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+      es: 'Plazo hasta el 1 de marzo de 2027. Contratos temporales y por proyecto.',
+      en: 'Deadline 1 March 2027. Temporary, project-based contracts.',
+      ast: 'Plazu hasta’l 1 de marzu de 2027. Contratos temporales y por proyeutu.',
     },
     href: {
       es: '/es/participa/#candidatura',
@@ -533,17 +470,23 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-video',
+    pildora: {
+      es: 'Oferta de trabajo',
+      en: 'Job opening',
+      ast: 'Oferta de trabayu',
+    },
     plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
+      es: '1 de marzo de 2027',
+      en: '1 March 2027',
+      ast: '1 de marzu de 2027',
     },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
     // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
     // retribución y la duración, y sale sola en la portada con cuenta atrás.
-    estado: 'permanente',
+    estado: 'abierta',
+    cierraISO: '2027-03-01T23:59:00+01:00',
     titulo: {
       es: 'Vídeo e imagen',
       en: 'Video and image',
@@ -560,9 +503,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Documentar conciertos, residencies y el territoriu. Saber ónde ponese ensin molestar mientres suena la música, y qu’un movimientu de cámara vaya cola frase musical y non escontra ella. D’ehí sal l’archivu audiovisual del festival.',
     },
     cuando: {
-      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
-      en: 'Open all year round. Contracts are temporary and project-based.',
-      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+      es: 'Plazo hasta el 1 de marzo de 2027. Contratos temporales y por proyecto.',
+      en: 'Deadline 1 March 2027. Temporary, project-based contracts.',
+      ast: 'Plazu hasta’l 1 de marzu de 2027. Contratos temporales y por proyeutu.',
     },
     href: {
       es: '/es/participa/#candidatura',
@@ -577,17 +520,23 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-produccion',
+    pildora: {
+      es: 'Oferta de trabajo',
+      en: 'Job opening',
+      ast: 'Oferta de trabayu',
+    },
     plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
+      es: '1 de marzo de 2027',
+      en: '1 March 2027',
+      ast: '1 de marzu de 2027',
     },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
     // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
     // retribución y la duración, y sale sola en la portada con cuenta atrás.
-    estado: 'permanente',
+    estado: 'abierta',
+    cierraISO: '2027-03-01T23:59:00+01:00',
     titulo: {
       es: 'Producción',
       en: 'Production',
@@ -604,9 +553,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Loxística d’artistes y sedes, montaxe, necesidaes téuniques y acompañamientu de les residencies en Lleiguarda. Saber lleer un rider y entender qué necesita un pianista o un ensemble aforra la metá de los problemes del día del conciertu.',
     },
     cuando: {
-      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
-      en: 'Open all year round. Contracts are temporary and project-based.',
-      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+      es: 'Plazo hasta el 1 de marzo de 2027. Contratos temporales y por proyecto.',
+      en: 'Deadline 1 March 2027. Temporary, project-based contracts.',
+      ast: 'Plazu hasta’l 1 de marzu de 2027. Contratos temporales y por proyeutu.',
     },
     href: {
       es: '/es/participa/#candidatura',
@@ -621,17 +570,23 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'equipo-desarrollo',
+    pildora: {
+      es: 'Oferta de trabajo',
+      en: 'Job opening',
+      ast: 'Oferta de trabayu',
+    },
     plazo: {
-      es: 'Todo el año',
-      en: 'All year round',
-      ast: 'Tol añu',
+      es: '1 de marzo de 2027',
+      en: '1 March 2027',
+      ast: '1 de marzu de 2027',
     },
     familia: 'equipo',
     // Bolsa, no vacante: está abierta todo el año y no lleva sueldo ni fechas
     // porque no es un puesto concreto. Cuando un proyecto necesite contratar,
     // esta misma entrada pasa a `abierta` con su `cierraISO`, se le añaden la
     // retribución y la duración, y sale sola en la portada con cuenta atrás.
-    estado: 'permanente',
+    estado: 'abierta',
+    cierraISO: '2027-03-01T23:59:00+01:00',
     titulo: {
       es: 'Desarrollo, booking y comunicación',
       en: 'Development, booking and communication',
@@ -648,9 +603,9 @@ export const CONVOCATORIAS: Convocatoria[] = [
       ast: 'Contratación artística ya intercambios con otros festivales, gueta de patrocinadores y d’ayudes, y comunicación del festival a lo llargo de tol añu. Ye’l perfil de crecimientu: el que tien de facer qu’ADAR dea’l pasu siguiente.',
     },
     cuando: {
-      es: 'Bolsa abierta todo el año. Los contratos son temporales y por proyecto.',
-      en: 'Open all year round. Contracts are temporary and project-based.',
-      ast: 'Bolsa abierta tol añu. Los contratos son temporales y por proyeutu.',
+      es: 'Plazo hasta el 1 de marzo de 2027. Contratos temporales y por proyecto.',
+      en: 'Deadline 1 March 2027. Temporary, project-based contracts.',
+      ast: 'Plazu hasta’l 1 de marzu de 2027. Contratos temporales y por proyeutu.',
     },
     href: {
       es: '/es/participa/#candidatura',
@@ -664,9 +619,55 @@ export const CONVOCATORIAS: Convocatoria[] = [
     },
   },
 
+  {
+    id: 'horreos-2026',
+    cierraISO: '2026-07-25T23:59:00+02:00',
+    familia: 'territorio',
+    estado: 'cerrada',
+    anio: 2026,
+    padre: 'horreos',
+    edicion: {
+      es: '2026 · VI edición',
+      en: '2026 · 6th edition',
+      ast: '2026 · VI edición',
+    },
+    plazo: {
+      es: 'Cerró el 25 de julio de 2026',
+      en: 'Closed 25 July 2026',
+      ast: 'Zarró’l 25 de xunetu de 2026',
+    },
+    titulo: {
+      es: 'Concurso de Hórreos y Paneras 2026',
+      en: 'Hórreos and Paneras Competition 2026',
+      ast: 'Concursu d’Hórreos y Paneres 2026',
+    },
+    paraQuien: {
+      es: 'Propietarios de hórreos y paneras en Asturias.',
+      en: 'Owners of hórreos and paneras in Asturias.',
+      ast: 'Propietarios d’hórreos y paneres n’Asturies.',
+    },
+    que: {
+      es: 'Edición de 2026, abierta del 16 de junio al 25 de julio. Los espacios elegidos acogieron conciertos del festival en agosto, con entrada libre.',
+      en: 'The 2026 edition, open from 16 June to 25 July. The chosen sites hosted free festival concerts in August.',
+      ast: 'Edición de 2026, abierta del 16 de xunu al 25 de xunetu. Los espacios escoyíos acoyeron conciertos del festival n’agostu, con entrada llibre.',
+    },
+    cuando: {
+      es: 'Cerró el 25 de julio de 2026. Ganadores publicados el 1 de agosto.',
+      en: 'Closed on 25 July 2026. Winners announced on 1 August.',
+      ast: 'Zarró’l 25 de xunetu de 2026. Ganadores publicaos el 1 d’agostu.',
+    },
+    href: {
+      es: '/es/concurso-de-horreos-y-paneras/',
+      en: '/en/horreos-and-paneras-competition/',
+      ast: '/ast/concursu-dhorreos-y-paneres/',
+    },
+    cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
+  },
+
   // ── ARCHIVO ──────────────────────────────────────────────────────────
   {
     id: 'residencias-cme-2026-27',
+    cierraISO: '2026-09-28T23:59:00+02:00',
     financiadores: [
       {
         src: '/logos/ue-goethe.webp',
@@ -716,10 +717,11 @@ export const CONVOCATORIAS: Convocatoria[] = [
   },
   {
     id: 'compositor-residente-2026',
+    cierraISO: '2026-04-15T23:59:00+02:00',
     plazo: {
-      es: 'Edición 2026',
-      en: '2026 edition',
-      ast: 'Edición 2026',
+      es: 'Cerró el 15 de abril de 2026',
+      en: 'Closed 15 April 2026',
+      ast: 'Zarró’l 15 d’abril de 2026',
     },
     familia: 'residencias',
     estado: 'cerrada',
@@ -807,7 +809,7 @@ export const ETIQUETA: Record<Estado, Record<Lang, string>> = {
 
 /** Días que quedan para el cierre, o null si no aplica. */
 export function diasRestantes(c: Convocatoria, hoy = new Date()): number | null {
-  if (c.estado !== 'abierta' || !c.cierraISO) return null;
+  if (c.estado === 'cerrada' || !c.cierraISO) return null;
   const ms = new Date(c.cierraISO).getTime() - hoy.getTime();
   return Math.ceil(ms / 86400000);
 }

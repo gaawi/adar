@@ -16,6 +16,14 @@ import type { Lang } from '../../../i18n/strings.ts';
 import { LANGS } from '../../../i18n/strings.ts';
 import { copyParticipa, EMAIL_ADAR, mailto } from '../../../i18n/participa.ts';
 
+// La página de propuestas generales conserva su dirección propia en cada
+// idioma, heredada de WordPress.
+const PROPUESTAS: Record<Lang, string> = {
+  es: '/es/propuestas-artisticas/',
+  en: '/en/submit-a-proposal/',
+  ast: '/ast/propuestes-artistiques/',
+};
+
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
 }
@@ -46,6 +54,22 @@ const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/participa/`]
     <section class="ed-section pt-top">
       <div class="ed-wrap">
         <p class="ed-prose">{C.intro1}</p>
+      </div>
+    </section>
+
+    <!-- Fuera de la lista a propósito: el buzón general no es una
+         convocatoria, no tiene plazo ni garantiza respuesta, y mezclarlo con
+         las que sí lo tienen confundía las dos cosas. -->
+    <section class="ed-section pt-top" id="buzon">
+      <div class="ed-wrap">
+        <div class="pt-buzon">
+          <p class="pt-buzon-h">{C.notaH}</p>
+          <p>{C.notaP1}</p>
+          <p>{C.notaP2}</p>
+          <p class="pt-buzon-cta">
+            <a href={PROPUESTAS[lang]}>{C.notaCta} <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
       </div>
     </section>
 

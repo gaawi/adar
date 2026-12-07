@@ -76,9 +76,16 @@ const COPY = {
   },
 }[lang];
 
-// Orden del catálogo: lo que se puede solicitar hoy primero, lo cerrado al
-// final; dentro de cada grupo, el orden en que están escritas.
+// Orden del catálogo: por plazo. Primero lo que cierra antes, luego lo que
+// no tiene fecha, y al final lo cerrado, de lo más reciente hacia atrás.
 const PESO: Record<Estado, number> = { abierta: 0, permanente: 1, proxima: 2, cerrada: 3 };
+
+function clave(c: (typeof CONVOCATORIAS)[number]): [number, number] {
+  const t = c.cierraISO ? new Date(c.cierraISO).getTime() : null;
+  if (c.estado === 'cerrada') return [2, t ? -t : 0];
+  if (t) return [0, t];
+  return [1, PESO[c.estado]];
+}
 
 // En la lista el estado va encima del plazo, así que basta una palabra: la
 // etiqueta larga de ETIQUETA repetiría lo que ya dice el plazo debajo
@@ -102,7 +109,11 @@ const filas = [...CONVOCATORIAS]
       pasadas: ediciones(c.id),
     };
   })
-  .sort((a, b) => PESO[a.c.estado] - PESO[b.c.estado]);
+  .sort((a, b) => {
+    const ka = clave(a.c);
+    const kb = clave(b.c);
+    return ka[0] - kb[0] || ka[1] - kb[1];
+  });
 
 const abiertasN = filas.filter((f) => f.c.estado !== 'cerrada').length;
 const cerradasN = filas.length - abiertasN;
@@ -207,6 +218,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
             <summary class="ct-sum">
               <span class="ct-sum-ic"><IconoFamilia familia={c.familia} size={19} /></span>
               <span class="ct-sum-t">
+                {c.pildora && <span class="ct-pill">{c.pildora[lang]}</span>}
                 <b>{c.titulo[lang]}</b>
                 <i>{c.paraQuien[lang]}</i>
               </span>
@@ -405,6 +417,19 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   body.page .entry-content .ct-d.cv-proxima > .ct-sum .ct-sum-ic { color: #9a5b12; }
 
   body.page .entry-content .ct-sum-t { min-width: 0; }
+  /* La píldora separa de un vistazo una oferta de trabajo de una
+     convocatoria artística, que es lo que espera quien llega aquí. */
+  body.page .entry-content .ct-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--ink, #0a0907);
+    color: #fff;
+    padding: 3px 8px;
+    margin: 0 0 6px;
+  }
   body.page .entry-content .ct-sum-t b {
     display: block;
     font-family: var(--font-voz);
