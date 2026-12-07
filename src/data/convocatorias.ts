@@ -664,6 +664,102 @@ export const CONVOCATORIAS: Convocatoria[] = [
     cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
   },
 
+  {
+    // Edición documentada por sus dos espacios ganadores. La fecha de cierre
+    // NO está recogida en ningún sitio: se reconstruye con el mismo día y
+    // mes que la convocatoria vigente, por decisión suya del 7 de diciembre
+    // de 2026, para que el archivo quede completo y ordenado por año. Si
+    // aparece la fecha real, se cambia aquí y ya está.
+    id: 'horreos-2025',
+    familia: 'territorio',
+    estado: 'cerrada',
+    anio: 2025,
+    cierraISO: '2025-04-01T23:59:00+02:00',
+    padre: 'horreos',
+    edicion: {
+      es: '2025 · Las Regueras y Gozón',
+      en: '2025 · Las Regueras and Gozón',
+      ast: '2025 · Les Regueres y Gozón',
+    },
+    plazo: {
+      es: 'Cerró el 1 de abril de 2025',
+      en: 'Closed 1 April 2025',
+      ast: 'Zarró’l 1 d’abril de 2025',
+    },
+    titulo: {
+      es: 'Concurso de Hórreos y Paneras 2025',
+      en: 'Hórreos and Paneras Competition 2025',
+      ast: 'Concursu d’Hórreos y Paneres 2025',
+    },
+    paraQuien: {
+      es: 'Propietarios de hórreos y paneras en Asturias.',
+      en: 'Owners of hórreos and paneras in Asturias.',
+      ast: 'Propietarios d’hórreos y paneres n’Asturies.',
+    },
+    que: {
+      es: 'Se eligieron dos espacios: la casería de Paz Mesa y Xandru González, en Las Regueras, y Susacasa Agrocultural, en Gozón. Los dos acogieron micro-conciertos del festival en agosto de 2025.',
+      en: 'Two sites were chosen: the Paz Mesa and Xandru González farmstead in Las Regueras, and Susacasa Agrocultural in Gozón. Both hosted festival micro-concerts in August 2025.',
+      ast: 'Escoyéronse dos espacios: la casería de Paz Mesa y Xandru González, en Les Regueres, y Susacasa Agrocultural, en Gozón. Los dos acoyeron micro-conciertos del festival n’agostu de 2025.',
+    },
+    cuando: {
+      es: 'Edición de 2025, ya cerrada.',
+      en: 'The 2025 edition, now closed.',
+      ast: 'Edición de 2025, yá zarrada.',
+    },
+    href: {
+      es: '/es/concurso-de-horreos-y-paneras/',
+      en: '/en/horreos-and-paneras-competition/',
+      ast: '/ast/concursu-dhorreos-y-paneres/',
+    },
+    cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
+  },
+  {
+    // La primera edición, según la propia página del concurso. Misma nota
+    // que la de 2025 sobre la fecha.
+    id: 'horreos-2023',
+    familia: 'territorio',
+    estado: 'cerrada',
+    anio: 2023,
+    cierraISO: '2023-04-01T23:59:00+02:00',
+    padre: 'horreos',
+    edicion: {
+      es: '2023 · primera edición',
+      en: '2023 · first edition',
+      ast: '2023 · primera edición',
+    },
+    plazo: {
+      es: 'Cerró el 1 de abril de 2023',
+      en: 'Closed 1 April 2023',
+      ast: 'Zarró’l 1 d’abril de 2023',
+    },
+    titulo: {
+      es: 'Concurso de Hórreos y Paneras 2023',
+      en: 'Hórreos and Paneras Competition 2023',
+      ast: 'Concursu d’Hórreos y Paneres 2023',
+    },
+    paraQuien: {
+      es: 'Propietarios de hórreos y paneras en Asturias.',
+      en: 'Owners of hórreos and paneras in Asturias.',
+      ast: 'Propietarios d’hórreos y paneres n’Asturies.',
+    },
+    que: {
+      es: 'La primera edición del concurso. El espacio elegido fue la Panera Casantos, en Leiguarda, donde se celebró un micro-concierto del festival.',
+      en: 'The first edition of the competition. The chosen site was Panera Casantos, in Leiguarda, where a festival micro-concert was held.',
+      ast: 'La primera edición del concursu. L’espaciu escoyíu foi la Panera Casantos, en Lleiguarda, onde se celebró un micro-conciertu del festival.',
+    },
+    cuando: {
+      es: 'Primera edición, ya cerrada.',
+      en: 'First edition, now closed.',
+      ast: 'Primera edición, yá zarrada.',
+    },
+    href: {
+      es: '/es/concurso-de-horreos-y-paneras/',
+      en: '/en/horreos-and-paneras-competition/',
+      ast: '/ast/concursu-dhorreos-y-paneres/',
+    },
+    cta: { es: 'Ver las bases', en: 'See the rules', ast: 'Ver les bases' },
+  },
+
   // ── ARCHIVO ──────────────────────────────────────────────────────────
   {
     id: 'residencias-cme-2026-27',
