@@ -15,6 +15,19 @@
     color: var(--muted);
     max-width: 44rem;
   }
+  body.page .entry-content .pt-doc .pt-h1 {
+    font-family: var(--font-voz);
+    font-weight: var(--peso-titulo, 700);
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.02;
+    color: var(--ink, #0a0907);
+    margin: 8px 0 14px;
+  }
+  body.page .entry-content .pt-doc .pt-lede {
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 44rem;
+  }
   body.page .entry-content .pt-doc .pt-buzon {
     border: 1px solid var(--line, rgba(10, 9, 7, 0.22));
     border-left: 3px solid #9a5b12;
@@ -53,8 +66,21 @@
     body.page .entry-content .pt-doc .pt-buzon-cta a { display: flex; justify-content: center; }
   }
 
-  /* El tema heredado mete 64px de relleno a cada <section> dentro de un <div>
-     del contenido. Aquí las secciones ya traen el suyo. */
-  body.page .entry-content > div > .pt-doc > section { padding: 0; }
-  body.page .entry-content .pt-doc .pt-top { padding-top: 0; }
+  /* El tema heredado mete 64px arriba y abajo a cada .ed-section. Entre dos
+     secciones eso suma 128px de aire, que con el hero fuera deja la lista
+     muy abajo. (El selector de antes llevaba un `> div` de más y no llegaba
+     a aplicarse nunca.) */
+  body.page .entry-content > .pt-doc > section { padding: 34px 0; }
+  body.page .entry-content .pt-doc .pt-top { padding-top: 26px; padding-bottom: 10px; }
+
+  /* El rótulo de arriba no usa .ed-eyebrow: esa clase trae `background:
+     var(--accent)` del tema y se pintaba como un subrayado fosforito. */
+  body.page .entry-content .pt-doc .pt-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
 </style>

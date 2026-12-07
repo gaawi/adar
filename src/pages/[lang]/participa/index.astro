@@ -9,7 +9,6 @@
 // Las direcciones viejas siguen funcionando: vercel.json las manda aquí con
 // su ancla, y el ancla preselecciona el filtro.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Hero from '../../../components/Hero.astro';
 import CatalogoConvocatorias from '../../../components/CatalogoConvocatorias.astro';
 import ParticipaEstilos from '../../../components/ParticipaEstilos.astro';
 import type { Lang } from '../../../i18n/strings.ts';
@@ -44,32 +43,19 @@ const translations = Object.fromEntries(LANGS.map((l) => [l, `/${l}/participa/`]
   translations={translations}
   bodyClass="page has-header-image"
 >
-  <Hero eyebrow={C.eyebrow} title={C.title} lede={C.lede} image={IMG} />
-
   <div class="builder-wrap full-width">
   <article class="page type-page status-publish hentry">
   <div class="entry-content">
   <div class="adar-impact-v3 adar-res-call pt-doc">
 
+    {/* Sin foto de portada: quien llega aquí viene a mirar plazos, no a
+        contemplar. El título va con el texto y se entra en la lista. */}
     <section class="ed-section pt-top">
       <div class="ed-wrap">
+        <p class="pt-eyebrow">{C.eyebrow}</p>
+        <h1 class="pt-h1">{C.title}</h1>
+        <p class="ed-prose pt-lede">{C.lede}</p>
         <p class="ed-prose">{C.intro1}</p>
-      </div>
-    </section>
-
-    <!-- Fuera de la lista a propósito: el buzón general no es una
-         convocatoria, no tiene plazo ni garantiza respuesta, y mezclarlo con
-         las que sí lo tienen confundía las dos cosas. -->
-    <section class="ed-section pt-top" id="buzon">
-      <div class="ed-wrap">
-        <div class="pt-buzon">
-          <p class="pt-buzon-h">{C.notaH}</p>
-          <p>{C.notaP1}</p>
-          <p>{C.notaP2}</p>
-          <p class="pt-buzon-cta">
-            <a href={PROPUESTAS[lang]}>{C.notaCta} <span aria-hidden="true">→</span></a>
-          </p>
-        </div>
       </div>
     </section>
 

@@ -7,6 +7,7 @@
 // página es estática, no hay peticiones ni recarga. Sin JS se ven las doce,
 // que es un resultado razonable.
 import type { Lang } from '../i18n/strings.ts';
+import { copyParticipa } from '../i18n/participa.ts';
 import {
   CONVOCATORIAS,
   PUBLICOS,
@@ -20,6 +21,14 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const CP = copyParticipa(lang);
+
+// La página de propuestas generales tiene su propia dirección por idioma.
+const PROPUESTAS: Record<Lang, string> = {
+  es: '/es/propuestas-artisticas/',
+  en: '/en/submit-a-proposal/',
+  ast: '/ast/propuestes-artistiques/',
+};
 
 const COPY = {
   es: {
@@ -146,21 +155,21 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
 ) as number[];
 ---
 
-<div class="ct" data-catalogo>
+<div class="cnv" data-catalogo>
   <!-- ── Filtros ─────────────────────────────────────────────────────── -->
-  <aside class="ct-side" aria-label={COPY.filtros}>
-    <div class="ct-side-in">
-      <div class="ct-group">
-        <p class="ct-group-h">{COPY.paraQuien}</p>
-        <ul class="ct-facets">
+  <aside class="cnv-side" aria-label={COPY.filtros}>
+    <div class="cnv-side-in">
+      <div class="cnv-group">
+        <p class="cnv-group-h">{COPY.paraQuien}</p>
+        <ul class="cnv-facets">
           <li>
-            <button type="button" class="ct-f is-on" data-f="publico" data-v="">
+            <button type="button" class="cnv-f is-on" data-f="publico" data-v="">
               <span>{COPY.todo}</span><b>{filas.length}</b>
             </button>
           </li>
           {porPublico.map(({ p, n }) => (
             <li>
-              <button type="button" class="ct-f" data-f="publico" data-v={p.slug}>
+              <button type="button" class="cnv-f" data-f="publico" data-v={p.slug}>
                 <span>{p.titulo[lang]}</span><b>{n}</b>
               </button>
             </li>
@@ -168,41 +177,49 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
         </ul>
       </div>
 
-      <div class="ct-group">
-        <p class="ct-group-h">{COPY.estado}</p>
-        <ul class="ct-facets">
+      <div class="cnv-group">
+        <p class="cnv-group-h">{COPY.estado}</p>
+        <ul class="cnv-facets">
           <li>
-            <button type="button" class="ct-f" data-f="estado" data-v="abiertas">
-              <span class="ct-dot ct-dot-ok" aria-hidden="true"></span>
+            <button type="button" class="cnv-f" data-f="estado" data-v="abiertas">
+              <span class="cnv-dot cnv-dot-ok" aria-hidden="true"></span>
               <span>{COPY.abiertas}</span><b>{abiertasN}</b>
             </button>
           </li>
           <li>
-            <button type="button" class="ct-f" data-f="estado" data-v="anteriores">
-              <span class="ct-dot ct-dot-off" aria-hidden="true"></span>
+            <button type="button" class="cnv-f" data-f="estado" data-v="anteriores">
+              <span class="cnv-dot cnv-dot-off" aria-hidden="true"></span>
               <span>{COPY.anteriores}</span><b>{cerradasN}</b>
             </button>
           </li>
           <li>
-            <button type="button" class="ct-f is-on" data-f="estado" data-v="">
+            <button type="button" class="cnv-f is-on" data-f="estado" data-v="">
               <span>{COPY.todo}</span><b>{filas.length}</b>
             </button>
           </li>
         </ul>
       </div>
 
+      <div class="cnv-buzon">
+        <p class="cnv-buzon-h">{CP.notaH}</p>
+        <p>{CP.notaP1}</p>
+        <p class="cnv-buzon-cta">
+          <a href={PROPUESTAS[lang]}>{CP.notaCta} <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+
       {anios.length > 1 && (
-        <div class="ct-group">
-          <p class="ct-group-h">{COPY.anio}</p>
-          <ul class="ct-facets">
+        <div class="cnv-group">
+          <p class="cnv-group-h">{COPY.anio}</p>
+          <ul class="cnv-facets">
             <li>
-              <button type="button" class="ct-f is-on" data-f="anio" data-v="">
+              <button type="button" class="cnv-f is-on" data-f="anio" data-v="">
                 <span>{COPY.todo}</span>
               </button>
             </li>
             {anios.map((a) => (
               <li>
-                <button type="button" class="ct-f" data-f="anio" data-v={String(a)}>
+                <button type="button" class="cnv-f" data-f="anio" data-v={String(a)}>
                   <span>{a}</span>
                 </button>
               </li>
@@ -214,26 +231,26 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   </aside>
 
   <!-- ── Resultados ──────────────────────────────────────────────────── -->
-  <div class="ct-main">
-    <p class="ct-count" data-count aria-live="polite">{COPY.nResultados(filas.length)}</p>
+  <div class="cnv-main">
+    <p class="cnv-count" data-count aria-live="polite">{COPY.nResultados(filas.length)}</p>
 
-    <ul class="ct-list" data-lista>
+    <ul class="cnv-list" data-lista>
       {filas.map(({ c, pub, plazo, fecha, pasado, urge, pasadas }) => (
         <li
-          class="ct-row"
+          class="cnv-row"
           data-publico={pub?.slug ?? ''}
           data-estado={c.estado === 'cerrada' ? 'anteriores' : 'abiertas'}
           data-anio={c.anio ? String(c.anio) : ''}
         >
           {/* <details> y no un acordeón a mano: se abre con teclado, el
               buscador del navegador encuentra dentro y funciona sin JS. */}
-          <details class={`ct-d cv-${c.estado}`}>
-            <summary class="ct-sum">
-              <span class="ct-sum-t">
+          <details class={`cnv-d cv-${c.estado}`}>
+            <summary class="cnv-sum">
+              <span class="cnv-sum-t">
                 <b>{c.titulo[lang]}</b>
                 <i>{c.paraQuien[lang]}</i>
                 {c.financiadores && (
-                  <span class="ct-sum-logos">
+                  <span class="cnv-sum-logos">
                     {c.financiadores.map((f) => (
                       <img src={f.src} alt={f.alt} title={f.alt} loading="lazy" />
                     ))}
@@ -241,14 +258,14 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
                 )}
               </span>
 
-              <span class="ct-sum-cat">
-                {c.categoria && <span class="ct-pill">{c.categoria[lang]}</span>}
+              <span class="cnv-sum-cat">
+                {c.categoria && <span class="cnv-pill">{c.categoria[lang]}</span>}
               </span>
 
               {/* El color ya dice si está abierta o pasada, así que sobra
                   escribirlo: verde si la fecha está por delante, rojo si
                   quedó atrás. */}
-              <span class={`ct-cal${fecha ? (pasado ? ' es-pasado' : ' es-abierto') : ' es-sin'}`}>
+              <span class={`cnv-cal${fecha ? (pasado ? ' es-pasado' : ' es-abierto') : ' es-sin'}`}>
                 {fecha ? (
                   <>
                     <svg viewBox="0 0 24 24" aria-hidden="true" width="13" height="13"
@@ -265,16 +282,16 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
                 {urge && <u>{urge}</u>}
               </span>
 
-              <span class="ct-sum-x" aria-hidden="true"></span>
+              <span class="cnv-sum-x" aria-hidden="true"></span>
             </summary>
 
-            <div class="ct-body">
-              <p class="ct-que">{c.que[lang]}</p>
+            <div class="cnv-body">
+              <p class="cnv-que">{c.que[lang]}</p>
 
               {c.financiadores && (
-                <div class="ct-fin">
-                  <p class="ct-fin-h">{COPY.financia}</p>
-                  <div class="ct-fin-logos">
+                <div class="cnv-fin">
+                  <p class="cnv-fin-h">{COPY.financia}</p>
+                  <div class="cnv-fin-logos">
                     {c.financiadores.map((f) => (
                       <img src={f.src} alt={f.alt} loading="lazy" />
                     ))}
@@ -283,8 +300,8 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
               )}
 
               {pasadas.length > 0 && (
-                <div class="ct-ed">
-                  <p class="ct-ed-h">{COPY.edicionesH}</p>
+                <div class="cnv-ed">
+                  <p class="cnv-ed-h">{COPY.edicionesH}</p>
                   <ul>
                     {pasadas.map((e) => {
                       const eh = e.href?.[lang];
@@ -296,7 +313,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
               )}
 
               {c.href?.[lang] && (
-                <p class="ct-cta">
+                <p class="cnv-cta">
                   <a href={c.href[lang]}>
                     {c.cta?.[lang] ?? COPY.abrir} <span aria-hidden="true">→</span>
                   </a>
@@ -308,14 +325,14 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
       ))}
     </ul>
 
-    <p class="ct-vacio" data-vacio hidden>
-      {COPY.vacio} <button type="button" class="ct-limpiar" data-limpiar>{COPY.limpiar}</button>
+    <p class="cnv-vacio" data-vacio hidden>
+      {COPY.vacio} <button type="button" class="cnv-limpiar" data-limpiar>{COPY.limpiar}</button>
     </p>
   </div>
 </div>
 
 <style is:global>
-  body.page .entry-content .ct {
+  body.page .entry-content .cnv {
     display: grid;
     grid-template-columns: 236px minmax(0, 1fr);
     gap: 44px;
@@ -324,12 +341,12 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   /* min-width:0 es imprescindible: un hijo de grid vale por defecto
      min-width:auto, así que un rótulo largo («Salas, festivales e
      instituciones») ensancha la columna y se sale encima de las tarjetas. */
-  body.page .entry-content .ct-side { min-width: 0; }
-  body.page .entry-content .ct-side-in { position: sticky; top: 104px; }
+  body.page .entry-content .cnv-side { min-width: 0; }
+  body.page .entry-content .cnv-side-in { position: sticky; top: 104px; }
 
-  body.page .entry-content .ct-group { margin: 0 0 26px; }
-  body.page .entry-content .ct-group:last-child { margin-bottom: 0; }
-  body.page .entry-content .ct-group-h {
+  body.page .entry-content .cnv-group { margin: 0 0 26px; }
+  body.page .entry-content .cnv-group:last-child { margin-bottom: 0; }
+  body.page .entry-content .cnv-group-h {
     font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.14em;
@@ -339,18 +356,18 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     padding-bottom: 8px;
     border-bottom: 1px solid var(--line, rgba(10, 9, 7, 0.14));
   }
-  body.page .entry-content .ct-facets { list-style: none; margin: 0; padding: 0; }
+  body.page .entry-content .cnv-facets { list-style: none; margin: 0; padding: 0; }
   /* El tema heredado pone list-style en el propio <li>: el cuadradito lo
      dibuja su ::marker, así que hay que apagarlo ahí y no en el <ul>. */
-  body.page .entry-content .ct-facets > li {
+  body.page .entry-content .cnv-facets > li {
     list-style: none;
     margin: 0 0 2px;
     padding: 0;
   }
-  body.page .entry-content .ct-facets > li::before,
-  body.page .entry-content .ct-facets > li::marker { content: none; }
+  body.page .entry-content .cnv-facets > li::before,
+  body.page .entry-content .cnv-facets > li::marker { content: none; }
 
-  body.page .entry-content .ct-f {
+  body.page .entry-content .cnv-f {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -373,37 +390,72 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
        delata nada, solo se ve en la captura. Aquí tiene que poder partirse. */
     white-space: normal;
   }
-  body.page .entry-content .ct-f > span:not(.ct-dot) {
+  body.page .entry-content .cnv-f > span:not(.cnv-dot) {
     flex: 1 1 auto;
     min-width: 0;
     overflow-wrap: break-word;
   }
-  body.page .entry-content .ct-f > b {
+  body.page .entry-content .cnv-f > b {
     font-family: var(--font-mono);
     font-weight: 400;
     font-size: 12px;
     color: var(--muted);
   }
-  body.page .entry-content .ct-f:hover { background: rgba(10, 9, 7, 0.05); }
-  body.page .entry-content .ct-f.is-on { background: var(--ink, #0a0907); color: #fff; }
-  body.page .entry-content .ct-f.is-on > b { color: rgba(255, 255, 255, 0.65); }
-  body.page .entry-content .ct-f:focus-visible { outline: 2px solid #9a5b12; outline-offset: 1px; }
-  body.page .entry-content .ct-f[disabled] {
+  body.page .entry-content .cnv-f:hover { background: rgba(10, 9, 7, 0.05); }
+  body.page .entry-content .cnv-f.is-on { background: var(--ink, #0a0907); color: #fff; }
+  body.page .entry-content .cnv-f.is-on > b { color: rgba(255, 255, 255, 0.65); }
+  body.page .entry-content .cnv-f:focus-visible { outline: 2px solid #9a5b12; outline-offset: 1px; }
+  body.page .entry-content .cnv-f[disabled] {
     opacity: 0.35;
     cursor: default;
   }
-  body.page .entry-content .ct-f[disabled]:hover { background: none; }
+  body.page .entry-content .cnv-f[disabled]:hover { background: none; }
 
-  body.page .entry-content .ct-dot {
+  body.page .entry-content .cnv-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     flex: 0 0 auto;
   }
-  body.page .entry-content .ct-dot-ok { background: #1d6b3f; }
-  body.page .entry-content .ct-dot-off { background: rgba(10, 9, 7, 0.3); }
+  body.page .entry-content .cnv-dot-ok { background: #1d6b3f; }
+  body.page .entry-content .cnv-dot-off { background: rgba(10, 9, 7, 0.3); }
 
-  body.page .entry-content .ct-count {
+  /* El buzón general, al pie de los filtros. */
+  body.page .entry-content .cnv-buzon {
+    margin: 26px 0 0;
+    border-top: 1px solid var(--line, rgba(10, 9, 7, 0.14));
+    padding-top: 16px;
+  }
+  body.page .entry-content .cnv-buzon-h {
+    font-family: var(--font-voz);
+    font-weight: var(--peso-titulo, 700);
+    font-size: 16px;
+    line-height: 1.3;
+    margin: 0 0 7px;
+  }
+  body.page .entry-content .cnv-buzon p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  body.page .entry-content .cnv-buzon-cta { margin-top: 13px !important; }
+  body.page .entry-content .cnv-buzon-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink, #0a0907);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 16px;
+  }
+  body.page .entry-content .cnv-buzon-cta a:hover { background: #9a5b12; }
+
+  body.page .entry-content .cnv-count {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.06em;
@@ -411,23 +463,23 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     color: var(--muted);
     margin: 0 0 16px;
   }
-  body.page .entry-content .ct-list { list-style: none; margin: 0; padding: 0; }
-  body.page .entry-content .ct-list > li {
+  body.page .entry-content .cnv-list { list-style: none; margin: 0; padding: 0; }
+  body.page .entry-content .cnv-list > li {
     list-style: none;
     margin: 0;
     padding: 0;
     border-top: 1px solid var(--line, rgba(10, 9, 7, 0.14));
   }
-  body.page .entry-content .ct-list > li::before,
-  body.page .entry-content .ct-list > li::marker { content: none; }
-  body.page .entry-content .ct-list > li:last-child {
+  body.page .entry-content .cnv-list > li::before,
+  body.page .entry-content .cnv-list > li::marker { content: none; }
+  body.page .entry-content .cnv-list > li:last-child {
     border-bottom: 1px solid var(--line, rgba(10, 9, 7, 0.14));
   }
   /* Una fila oculta por el filtro no debe dejar su borde pintado. */
-  body.page .entry-content .ct-row[hidden] { display: none; }
+  body.page .entry-content .cnv-row[hidden] { display: none; }
 
   /* ── La fila cerrada ──────────────────────────────────────────────── */
-  body.page .entry-content .ct-sum {
+  body.page .entry-content .cnv-sum {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 11rem 11.5rem 20px;
     align-items: center;
@@ -436,14 +488,14 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     cursor: pointer;
     list-style: none;
   }
-  body.page .entry-content .ct-sum::-webkit-details-marker { display: none; }
-  body.page .entry-content .ct-sum::marker { content: none; }
-  body.page .entry-content .ct-sum:hover { background: rgba(10, 9, 7, 0.03); }
-  body.page .entry-content .ct-d[open] > .ct-sum { background: rgba(10, 9, 7, 0.03); }
-  body.page .entry-content .ct-sum:focus-visible { outline: 2px solid #9a5b12; outline-offset: -2px; }
+  body.page .entry-content .cnv-sum::-webkit-details-marker { display: none; }
+  body.page .entry-content .cnv-sum::marker { content: none; }
+  body.page .entry-content .cnv-sum:hover { background: rgba(10, 9, 7, 0.03); }
+  body.page .entry-content .cnv-d[open] > .cnv-sum { background: rgba(10, 9, 7, 0.03); }
+  body.page .entry-content .cnv-sum:focus-visible { outline: 2px solid #9a5b12; outline-offset: -2px; }
 
-  body.page .entry-content .ct-sum-t { min-width: 0; }
-  body.page .entry-content .ct-sum-t b {
+  body.page .entry-content .cnv-sum-t { min-width: 0; }
+  body.page .entry-content .cnv-sum-t b {
     display: block;
     font-family: var(--font-voz);
     font-weight: var(--peso-titulo, 700);
@@ -451,7 +503,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     line-height: 1.25;
     color: var(--ink, #0a0907);
   }
-  body.page .entry-content .ct-sum-t i {
+  body.page .entry-content .cnv-sum-t i {
     display: block;
     font-style: normal;
     font-size: 13px;
@@ -461,7 +513,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   }
 
   /* Columna del medio: de qué va, sin tener que leer el título. */
-  body.page .entry-content .ct-pill {
+  body.page .entry-content .cnv-pill {
     display: inline-block;
     font-family: var(--font-mono);
     font-size: 10px;
@@ -473,12 +525,12 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     padding: 5px 10px;
   }
 
-  body.page .entry-content .ct-sum-logos { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
-  body.page .entry-content .ct-sum-logos img { height: 20px; width: auto; display: block; }
+  body.page .entry-content .cnv-sum-logos { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+  body.page .entry-content .cnv-sum-logos img { height: 20px; width: auto; display: block; }
 
   /* El calendario. El color es el estado: verde si queda por delante, rojo
      si ya pasó. Por eso no hace falta escribir «abierta» ni «cerrada». */
-  body.page .entry-content .ct-cal {
+  body.page .entry-content .cnv-cal {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -491,18 +543,18 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     border: 1px solid;
     border-radius: 999px;
   }
-  body.page .entry-content .ct-cal b { font-weight: 500; letter-spacing: 0.04em; }
-  body.page .entry-content .ct-cal.es-abierto {
+  body.page .entry-content .cnv-cal b { font-weight: 500; letter-spacing: 0.04em; }
+  body.page .entry-content .cnv-cal.es-abierto {
     color: #15603a;
     border-color: rgba(29, 107, 63, 0.4);
     background: rgba(29, 107, 63, 0.09);
   }
-  body.page .entry-content .ct-cal.es-pasado {
+  body.page .entry-content .cnv-cal.es-pasado {
     color: #a32015;
     border-color: rgba(163, 32, 21, 0.35);
     background: rgba(163, 32, 21, 0.07);
   }
-  body.page .entry-content .ct-cal.es-sin {
+  body.page .entry-content .cnv-cal.es-sin {
     color: var(--muted);
     border-color: var(--line, rgba(10, 9, 7, 0.22));
     background: none;
@@ -510,7 +562,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     font-size: 12px;
     padding: 7px 10px;
   }
-  body.page .entry-content .ct-cal u {
+  body.page .entry-content .cnv-cal u {
     flex-basis: 100%;
     text-decoration: none;
     font-size: 11px;
@@ -518,40 +570,40 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   }
 
   /* La cruz gira al abrir: un «+» que se convierte en «×». */
-  body.page .entry-content .ct-sum-x {
+  body.page .entry-content .cnv-sum-x {
     position: relative;
     width: 15px;
     height: 15px;
     justify-self: end;
     transition: transform 0.18s ease;
   }
-  body.page .entry-content .ct-sum-x::before,
-  body.page .entry-content .ct-sum-x::after {
+  body.page .entry-content .cnv-sum-x::before,
+  body.page .entry-content .cnv-sum-x::after {
     content: '';
     position: absolute;
     inset: 50% 0 auto 0;
     height: 1.5px;
     background: var(--ink, #0a0907);
   }
-  body.page .entry-content .ct-sum-x::after { transform: rotate(90deg); }
-  body.page .entry-content .ct-d[open] > .ct-sum .ct-sum-x { transform: rotate(45deg); }
+  body.page .entry-content .cnv-sum-x::after { transform: rotate(90deg); }
+  body.page .entry-content .cnv-d[open] > .cnv-sum .cnv-sum-x { transform: rotate(45deg); }
   @media (prefers-reduced-motion: reduce) {
-    body.page .entry-content .ct-sum-x { transition: none; }
+    body.page .entry-content .cnv-sum-x { transition: none; }
   }
 
   /* ── El desplegable ───────────────────────────────────────────────── */
-  body.page .entry-content .ct-body {
+  body.page .entry-content .cnv-body {
     padding: 2px 40px 24px 40px;
     max-width: 52rem;
   }
-  body.page .entry-content .ct-body .ct-que {
+  body.page .entry-content .cnv-body .cnv-que {
     margin: 0;
     font-size: 15px;
     line-height: 1.6;
   }
-  body.page .entry-content .ct-fin { margin: 18px 0 0; }
-  body.page .entry-content .ct-fin-h,
-  body.page .entry-content .ct-ed-h {
+  body.page .entry-content .cnv-fin { margin: 18px 0 0; }
+  body.page .entry-content .cnv-fin-h,
+  body.page .entry-content .cnv-ed-h {
     font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.12em;
@@ -559,35 +611,35 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     color: var(--muted);
     margin: 0 0 8px;
   }
-  body.page .entry-content .ct-fin-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  body.page .entry-content .ct-fin-logos img { height: 38px; width: auto; display: block; }
+  body.page .entry-content .cnv-fin-logos { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  body.page .entry-content .cnv-fin-logos img { height: 38px; width: auto; display: block; }
 
-  body.page .entry-content .ct-ed { margin: 18px 0 0; }
-  body.page .entry-content .ct-ed ul { list-style: none; margin: 0; padding: 0; }
-  body.page .entry-content .ct-ed li {
+  body.page .entry-content .cnv-ed { margin: 18px 0 0; }
+  body.page .entry-content .cnv-ed ul { list-style: none; margin: 0; padding: 0; }
+  body.page .entry-content .cnv-ed li {
     list-style: none;
     margin: 0 0 4px;
     padding: 0;
     font-size: 13.5px;
     line-height: 1.4;
   }
-  body.page .entry-content .ct-ed li::before,
-  body.page .entry-content .ct-ed li::marker { content: none; }
-  body.page .entry-content .ct-ed a {
+  body.page .entry-content .cnv-ed li::before,
+  body.page .entry-content .cnv-ed li::marker { content: none; }
+  body.page .entry-content .cnv-ed a {
     color: var(--muted);
     text-decoration: none;
     border-bottom: 1px solid rgba(10, 9, 7, 0.25);
   }
-  body.page .entry-content .ct-cta { margin: 18px 0 0; font-size: 14.5px; }
-  body.page .entry-content .ct-cta a {
+  body.page .entry-content .cnv-cta { margin: 18px 0 0; font-size: 14.5px; }
+  body.page .entry-content .cnv-cta a {
     font-weight: 600;
     text-decoration: none;
     border-bottom: 1px solid currentColor;
     padding-bottom: 1px;
   }
 
-  body.page .entry-content .ct-vacio { margin: 0; font-size: 15px; }
-  body.page .entry-content .ct-limpiar {
+  body.page .entry-content .cnv-vacio { margin: 0; font-size: 15px; }
+  body.page .entry-content .cnv-limpiar {
     background: none;
     border: 0;
     border-bottom: 1px solid currentColor;
@@ -600,11 +652,13 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   /* En el móvil los filtros suben arriba como tiras de pastillas: una barra
      lateral de 236px no cabe y un desplegable esconde lo que hay. */
   @media (max-width: 979px) {
-    body.page .entry-content .ct { display: block; }
-    body.page .entry-content .ct-side { margin: 0 0 28px; }
-    body.page .entry-content .ct-side-in { position: static; }
-    body.page .entry-content .ct-group { margin-bottom: 16px; }
-    body.page .entry-content .ct-facets {
+    body.page .entry-content .cnv { display: block; }
+    body.page .entry-content .cnv-side { margin: 0 0 28px; }
+    body.page .entry-content .cnv-buzon { margin-top: 20px; }
+    body.page .entry-content .cnv-buzon-cta a { display: flex; justify-content: center; }
+    body.page .entry-content .cnv-side-in { position: static; }
+    body.page .entry-content .cnv-group { margin-bottom: 16px; }
+    body.page .entry-content .cnv-facets {
       display: flex;
       gap: 7px;
       overflow-x: auto;
@@ -612,26 +666,26 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
       /* Que la primera y la última no queden pegadas al borde al desplazar. */
       scrollbar-width: none;
     }
-    body.page .entry-content .ct-facets::-webkit-scrollbar { display: none; }
-    body.page .entry-content .ct-facets > li { margin: 0; flex: 0 0 auto; }
-    body.page .entry-content .ct-f {
+    body.page .entry-content .cnv-facets::-webkit-scrollbar { display: none; }
+    body.page .entry-content .cnv-facets > li { margin: 0; flex: 0 0 auto; }
+    body.page .entry-content .cnv-f {
       width: auto;
       border: 1px solid var(--line, rgba(10, 9, 7, 0.22));
       padding: 8px 12px;
       white-space: nowrap;
       font-size: 14px;
     }
-    body.page .entry-content .ct-f.is-on { border-color: var(--ink, #0a0907); }
-    body.page .entry-content .ct-sum {
+    body.page .entry-content .cnv-f.is-on { border-color: var(--ink, #0a0907); }
+    body.page .entry-content .cnv-sum {
       grid-template-columns: minmax(0, 1fr) 20px;
       gap: 0 12px;
       padding: 15px 2px;
     }
-    body.page .entry-content .ct-sum-cat { grid-column: 1; margin-top: 10px; }
-    body.page .entry-content .ct-cal { grid-column: 1; margin-top: 9px; }
-    body.page .entry-content .ct-sum-x { grid-row: 1; grid-column: 2; align-self: start; margin-top: 5px; }
-    body.page .entry-content .ct-body { padding: 2px 2px 22px 2px; }
-    body.page .entry-content .ct-fin-logos img { height: 32px; }
+    body.page .entry-content .cnv-sum-cat { grid-column: 1; margin-top: 10px; }
+    body.page .entry-content .cnv-cal { grid-column: 1; margin-top: 9px; }
+    body.page .entry-content .cnv-sum-x { grid-row: 1; grid-column: 2; align-self: start; margin-top: 5px; }
+    body.page .entry-content .cnv-body { padding: 2px 2px 22px 2px; }
+    body.page .entry-content .cnv-fin-logos img { height: 32px; }
   }
 </style>
 
@@ -639,7 +693,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
   (function () {
     var caja = document.querySelector('[data-catalogo]');
     if (!caja) return;
-    var filas = [].slice.call(caja.querySelectorAll('.ct-row'));
+    var filas = [].slice.call(caja.querySelectorAll('.cnv-row'));
     var cuenta = caja.querySelector('[data-count]');
     var vacio = caja.querySelector('[data-vacio]');
     var plural = cuenta ? cuenta.textContent.trim() : '';
@@ -673,7 +727,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
       // Los recuentos se rehacen con los OTROS filtros puestos, como en una
       // tienda: así «Anteriores (2)» no promete dos resultados cuando el
       // público elegido no tiene ninguno. Y lo que daría cero se desactiva.
-      caja.querySelectorAll('.ct-f').forEach(function (b) {
+      caja.querySelectorAll('.cnv-f').forEach(function (b) {
         var f = b.getAttribute('data-f');
         var v = b.getAttribute('data-v');
         var activo = estado[f] === v;
@@ -705,7 +759,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     }
 
     caja.addEventListener('click', function (ev) {
-      var b = ev.target.closest ? ev.target.closest('.ct-f') : null;
+      var b = ev.target.closest ? ev.target.closest('.cnv-f') : null;
       if (b && caja.contains(b)) {
         estado[b.getAttribute('data-f')] = b.getAttribute('data-v');
         // Pedir un público concreto y seguir viendo solo lo abierto esconde
@@ -725,7 +779,7 @@ const anios = [...new Set(filas.map((f) => f.c.anio).filter(Boolean))].sort(
     // Vista inicial a partir del ancla: /participa/#artistas, #anteriores…
     var h = (location.hash || '').replace('#', '');
     if (h === 'anteriores' || h === 'archivo') estado.estado = 'anteriores';
-    else if (h && caja.querySelector('.ct-f[data-f="publico"][data-v="' + h + '"]')) {
+    else if (h && caja.querySelector('.cnv-f[data-f="publico"][data-v="' + h + '"]')) {
       estado.publico = h;
       estado.estado = '';
     }
