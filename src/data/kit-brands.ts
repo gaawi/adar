@@ -446,6 +446,8 @@ export interface KitSource {
   adorno?: 'navidad';
   /** Segunda línea, más pequeña y en cursiva, bajo el titular del estilo «cielo». */
   subtitulo?: string;
+  /** Facebook en cuadrado (1080×1080) en vez de apaisado. */
+  fbCuadrada?: boolean;
   /** El orden de la noche para el estilo «tabla». `cifra` es la duración. */
   tabla?: {
     rotulo?: string;

@@ -599,9 +599,9 @@ Saturday, November 21, 12 to 1 PM. Flushing Library. Ravel's Mother Goose reimag
     excerpt: "Thank you for last night's concert",
     // Foto que mandó él: el saludo final en The DiMenna Center, 11 dic 2026.
     image: "https://raw.githubusercontent.com/gaawi/editorial-cola/main/imagenes/winterlight-2026-saludo.jpg",
-    // In Facebook (wide) the title fell on their faces: there the photo goes alone.
-    estilos: { fb: "limpia" },
-    encuadres: { fb: { y: 0.6 } },
+    // 12 dic: in Facebook (wide) the title fell on their faces: square, with the text.
+    fbCuadrada: true,
+    encuadres: { cuadrada: { y: 0 } },
     // The quintet: names from creartbox.nyc (The Ensemble); handles he gave.
     colaboradores: ['elgendron', 'juliayangcello', 'mcohenviola'],
     status: 'publish',
