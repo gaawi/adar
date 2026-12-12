@@ -598,7 +598,7 @@ Saturday, November 21, 12 to 1 PM. Flushing Library. Ravel's Mother Goose reimag
     subtitulo: "for last night's concert",
     excerpt: "Thank you for last night's concert",
     // Foto que mandó él: el saludo final en The DiMenna Center, 11 dic 2026.
-    image: "https://raw.githubusercontent.com/gaawi/editorial-cola/main/imagenes/winterlight-2026-saludo.jpg",
+    image: "https://raw.githubusercontent.com/gaawi/editorial-cola/main/imagenes/winterlight-2026-saludo-2.jpg",
     // 12 dic: in Facebook (wide) the title fell on their faces: square, with the text.
     fbCuadrada: true,
     encuadres: { cuadrada: { y: 0 } },
