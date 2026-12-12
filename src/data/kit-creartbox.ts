@@ -592,20 +592,24 @@ Saturday, November 21, 12 to 1 PM. Flushing Library. Ravel's Mother Goose reimag
     slug: "winterlight-gracias",
     porque: 'El día después del concierto: la foto de los cinco en el escenario y las gracias. Es lo que más se comparte después de un concierto.',
     kind: 'social',
-    estilo: "cinta",
-    title: "Thank you, Winterlight",
-    excerpt: "Thank you, Winterlight",
+    // 12 dic: «usa el espacio negativo para el texto»: el titular arriba, sobre la pared de madera.
+    estilo: "cielo",
+    title: "Thank you",
+    subtitulo: "for last night's concert",
+    excerpt: "Thank you for last night's concert",
     // Foto que mandó él: el saludo final en The DiMenna Center, 11 dic 2026.
     image: "https://raw.githubusercontent.com/gaawi/editorial-cola/main/imagenes/winterlight-2026-saludo.jpg",
-    encuadres: { fb: { y: 0.42 } },
-    pegatinas: [{ texto: 'Winterlight · Dec 11' }, { texto: 'The DiMenna Center' }, { texto: 'Next: creartbox.nyc', senal: true }],
+    // In Facebook (wide) the title fell on their faces: there the photo goes alone.
+    estilos: { fb: "limpia" },
+    encuadres: { fb: { y: 0.6 } },
+    // The quintet: names from creartbox.nyc (The Ensemble); handles he gave.
+    colaboradores: ['elgendron', 'juliayangcello', 'mcohenviola'],
     status: 'publish',
     date: "2026-12-12",
     url: "https://creartbox.nyc",
     tags: ["Winterlight"],
-    pie: "Last night at The DiMenna Center. ❄️\n\nThank you to everyone who came to Winterlight: the world premiere of Hannah Selin's Tectonic Lullaby, Oliver Caplan's Canciones de Monteverde, Ravel's Mother Goose, and Petroushka with five of us on stage.\n\nAnd thank you to the musicians who made it happen.\n\nNext in our New York Series: Pressure and Release. Dates at creartbox.nyc\n\n#CreArtBox #Winterlight #ChamberMusic #NewMusic #NYC",
-    body: "Thank you, Winterlight",
-    falta: 'Los nombres (y las cuentas de Instagram) de los cinco músicos de la foto, para nombrarlos y etiquetarlos.',
+    pie: "Thank you for last night's concert. ❄️\n\nWinterlight at The DiMenna Center: the world premiere of Hannah Selin's Tectonic Lullaby, Oliver Caplan's Canciones de Monteverde, Ravel's Mother Goose, and Petroushka.\n\nOn stage, the CreArtBox quintet: Emilie-Anne Gendron @elgendron (violin), Julia Yang @juliayangcello (cello), Guillermo Laporta (flute), Josefina Urraca (piano) and Matthew Cohen @mcohenviola (viola).\n\nNext in our New York Series: Pressure and Release. Dates at creartbox.nyc\n\n#CreArtBox #Winterlight #ChamberMusic #NewMusic #NYC",
+    body: "Thank you",
   },
   {
     lang: 'en',

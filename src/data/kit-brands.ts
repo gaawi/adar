@@ -444,6 +444,8 @@ export interface KitSource {
   encuadre?: { x?: number; y?: number; zoom?: number };
   /** Adorno sobre la foto del estilo «cielo». 'navidad': guirnalda de bombillas y nieve. */
   adorno?: 'navidad';
+  /** Segunda línea, más pequeña y en cursiva, bajo el titular del estilo «cielo». */
+  subtitulo?: string;
   /** El orden de la noche para el estilo «tabla». `cifra` es la duración. */
   tabla?: {
     rotulo?: string;
