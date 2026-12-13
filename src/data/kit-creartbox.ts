@@ -662,6 +662,24 @@ American composers. Same rules: two works, any instrumentation, any career stage
 ## December 15
 The deadline is one week away. Guidelines and application at creartbox.nyc.`,
   },
+  {
+    lang: 'en',
+    slug: "open-call-extended",
+    porque: 'Pidió alargar la Open Call del 15 al 20 de diciembre: hay muchas consultas concretas que contestar. Sale el mismo día 15, cuando cerraba.',
+    kind: 'social',
+    estilo: "cinta",
+    title: "Open Call extended to December 20",
+    excerpt: "Open Call extended to December 20",
+    image: "https://creartbox-archive.b-cdn.net/archive-creartbox/2026-10-30-currents-photos/web/_DSC0466.jpg",
+    pegatinas: [{ texto: 'New deadline · Dec 20' }, { texto: 'CA1 & CA2 / 2026' }, { texto: 'Apply: creartbox.nyc', senal: true }],
+    pegatinasMuro: true,
+    status: 'publish',
+    date: "2026-12-15",
+    url: "https://creartbox.nyc/opportunities.html",
+    tags: ["OpenCall", "Composers"],
+    pie: "We're extending the deadline of our Open Call to December 20.\n\nWe've received many questions about specific cases, and we want to answer each one before the call closes. So you have five more days.\n\nCA1/2026, for composers of any nationality.\nCA2/2026, for American composers.\nTwo works, any instrumentation, any career stage.\n\nNew deadline: December 20, 2026.\nGuidelines and application at creartbox.nyc.\n\n#CreArtBox #OpenCall #NewMusic #Composers",
+    body: "Open Call extended to December 20",
+  },
   // Posts creados directamente en Metricool con imágenes de Guillermo (cartel ya
   // hecho): se añaden para que la app y Metricool cuenten lo mismo.
   {
